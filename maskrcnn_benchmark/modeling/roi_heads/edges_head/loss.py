@@ -17,7 +17,7 @@ def fast_hist(a, b, n):
 
 
 def cal_one_mean_iou(image_array, label_array, num_parsing):
-    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float)
+    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float64)
     num_cor_pix = np.diag(hist)
     num_gt_pix = hist.sum(1)
     union = num_gt_pix + hist.sum(0) - num_cor_pix
@@ -127,8 +127,8 @@ class EdgesLossComputation(object):
             return parsing_logits.sum() * 0
         #pdb.set_trace()
         input_labels = parsing_targets.data.cpu().numpy().astype(np.int64)
-        pos_num = np.sum(input_labels==1).astype(np.float)
-        neg_num = np.sum(input_labels==0).astype(np.float)
+        pos_num = np.sum(input_labels==1).astype(np.float64)
+        neg_num = np.sum(input_labels==0).astype(np.float64)
         
         weight_pos = neg_num/(pos_num+neg_num)
         weight_neg = pos_num/(pos_num+neg_num)

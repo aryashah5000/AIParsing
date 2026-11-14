@@ -68,7 +68,7 @@ def do_train(
     dataset_names = cfg.DATASETS.TEST
 
     pytorch_1_1_0_or_later = is_pytorch_1_1_0_or_later()
-    for iteration, (images, targets, _) in enumerate(data_loader, start_iter):
+    for iteration, (images, targets, image_ids) in enumerate(data_loader, start_iter):
         data_time = time.time() - end
         iteration = iteration + 1
         arguments["iteration"] = iteration
@@ -83,6 +83,12 @@ def do_train(
         loss_dict = model(images, targets)
 
         losses = sum(loss for loss in loss_dict.values())
+        if not torch.isfinite(losses).all():
+            raise FloatingPointError(
+                "Non-finite loss at iteration {} for image batch {!r}: {}".format(
+                    iteration, image_ids, loss_dict
+                )
+            )
 
         # reduce losses over all GPUs for logging purposes
         loss_dict_reduced = reduce_loss_dict(loss_dict)
@@ -91,7 +97,28 @@ def do_train(
 
         optimizer.zero_grad()
         losses.backward()
+        nonfinite_gradients = [
+            name for name, parameter in model.named_parameters()
+            if parameter.grad is not None and not torch.isfinite(parameter.grad).all()
+        ]
+        if nonfinite_gradients:
+            raise FloatingPointError(
+                "Non-finite gradients at iteration {} for image batch {!r}: {}".format(
+                    iteration, image_ids, nonfinite_gradients[:10]
+                )
+            )
         optimizer.step()
+        nonfinite_parameters = [
+            name for name, parameter in model.named_parameters()
+            if not torch.isfinite(parameter).all()
+        ]
+        if nonfinite_parameters:
+            raise FloatingPointError(
+                "Non-finite parameters after optimizer step at iteration {} "
+                "for image batch {!r}: {}".format(
+                    iteration, image_ids, nonfinite_parameters[:10]
+                )
+            )
 
         if pytorch_1_1_0_or_later:
             scheduler.step()

@@ -23,6 +23,8 @@ def get_extensions():
     extensions_dir = os.path.join(this_dir, "csrc")
 
     main_file = glob.glob(os.path.join(extensions_dir, "*.cpp"))
+    if torch.version.hip is None:
+        main_file = [path for path in main_file if not path.endswith("_hip.cpp")]
     source_cpu = glob.glob(os.path.join(extensions_dir, "cpu", "*.cpp"))
     source_cuda = glob.glob(os.path.join(extensions_dir, "cuda", "*.cu"))
 

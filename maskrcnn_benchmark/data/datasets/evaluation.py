@@ -270,8 +270,8 @@ def prepare_uv_results(results, image_ids, dataset):
             uv[1:3, :, :] = uv[1:3, :, :] * 255
         xs = box_dets[:, 0].tolist()
         ys = box_dets[:, 1].tolist()
-        ws = (box_dets[:, 2] - xs).astype(np.int).tolist()
-        hs = (box_dets[:, 3] - ys).astype(np.int).tolist()
+        ws = (box_dets[:, 2] - xs).astype(np.int64).tolist()
+        hs = (box_dets[:, 3] - ys).astype(np.int64).tolist()
         mapped_labels = [dataset.contiguous_category_id_to_json_id[i] for i in labels]
         uvs_results.extend(
             [

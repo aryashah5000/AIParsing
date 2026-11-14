@@ -96,6 +96,18 @@ COMMON_DATASETS = {
         _ANN_FN:
             _DATA_DIR + '/CIHP/annotations/CIHP_test.json',
     },
+    'InclusiveHuman10K_train': {
+        _IM_DIR: _DATA_DIR + '/InclusiveHuman-10K/train_img',
+        _ANN_FN: _DATA_DIR + '/InclusiveHuman-10K/annotations/IH10K_train.json',
+    },
+    'InclusiveHuman10K_val': {
+        _IM_DIR: _DATA_DIR + '/InclusiveHuman-10K/val_img',
+        _ANN_FN: _DATA_DIR + '/InclusiveHuman-10K/annotations/IH10K_val.json',
+    },
+    'InclusiveHuman10K_test': {
+        _IM_DIR: _DATA_DIR + '/InclusiveHuman-10K/test_img',
+        _ANN_FN: _DATA_DIR + '/InclusiveHuman-10K/annotations/IH10K_test.json',
+    },
     'LV-MHP-v2_train': {  # new addition by wzh
         _IM_DIR:
             _DATA_DIR + '/LV-MHP-v2/train/train_img',

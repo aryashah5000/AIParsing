@@ -147,11 +147,11 @@ def parsing_png(parsing, scores, semseg_thresh, img_info, output_folder, semseg=
     parsing_seg_colormap = colormap_utils.dict2array(parss_colormap)
     parsing_ins_colormap = colormap_utils.dict2array(ins_colormap)
 
-    cv2.imwrite(save_name, parsing_seg.astype(np.int))
-    cv2.imwrite(save_ins, parsing_ins.astype(np.int))
+    cv2.imwrite(save_name, parsing_seg.astype(np.int64))
+    cv2.imwrite(save_ins, parsing_ins.astype(np.int64))
 
-    cv2.imwrite(save_name_vis, parsing_seg_colormap[parsing_seg.astype(np.int)])
-    cv2.imwrite(save_ins_vis, parsing_ins_colormap[parsing_ins.astype(np.int)])
+    cv2.imwrite(save_name_vis, parsing_seg_colormap[parsing_seg.astype(np.int64)])
+    cv2.imwrite(save_ins_vis, parsing_ins_colormap[parsing_ins.astype(np.int64)])
 
 def get_box_result():
     box_results = []
@@ -195,7 +195,7 @@ def vis_parsing(img, parsing, colormap, show_segms=True):
 
     parsing_alpha = cfg.VIS.SHOW_PARSS.PARSING_ALPHA
     colormap = colormap_utils.dict2array(colormap)
-    parsing_color = colormap[parsing.astype(np.int)]
+    parsing_color = colormap[parsing.astype(np.int64)]
 
     border_color = cfg.VIS.SHOW_PARSS.BORDER_COLOR
     border_thick = cfg.VIS.SHOW_PARSS.BORDER_THICK

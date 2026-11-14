@@ -121,6 +121,18 @@ class DatasetCatalog(object):
             "img_dir": "CIHP/test_img",
             "ann_file": "CIHP/annotations/CIHP_test.json",
         },
+        "InclusiveHuman10K_train": {
+            "img_dir": "InclusiveHuman-10K/train_img",
+            "ann_file": "InclusiveHuman-10K/annotations/IH10K_train.json",
+        },
+        "InclusiveHuman10K_val": {
+            "img_dir": "InclusiveHuman-10K/val_img",
+            "ann_file": "InclusiveHuman-10K/annotations/IH10K_val.json",
+        },
+        "InclusiveHuman10K_test": {
+            "img_dir": "InclusiveHuman-10K/test_img",
+            "ann_file": "InclusiveHuman-10K/annotations/IH10K_test.json",
+        },
         "LV-MHP-v2_train": {  # new addition by zsy
             "img_dir":  "LV-MHP-v2/train/train_img",
             "ann_file": "LV-MHP-v2/annotations/LV_MHP_V2_train.json",
@@ -140,7 +152,7 @@ class DatasetCatalog(object):
     def get(name):
 
 
-        if "CIHP" in name or "coco" in name or "LV-MHP" in name :
+        if "CIHP" in name or "coco" in name or "LV-MHP" in name or "InclusiveHuman10K" in name:
             
             data_dir = DatasetCatalog.DATA_DIR
             attrs = DatasetCatalog.DATASETS[name]

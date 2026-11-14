@@ -193,7 +193,7 @@ def dict2array(colordict):
     colorarray = np.zeros((len(keys), 3))
     for ids, k in enumerate(keys):
         colorarray[ids] = np.asarray(colordict[k])
-    colorarray = np.asarray(colorarray, dtype=np.int)
+    colorarray = np.asarray(colorarray, dtype=np.int64)
 
     return colorarray
 
@@ -204,4 +204,3 @@ def array2dict(colorarray):
     for i in range(num):
         colordict[i] = list(colorarray[i])
     return colordict
-

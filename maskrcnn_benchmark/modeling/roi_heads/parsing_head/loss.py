@@ -48,7 +48,7 @@ def generate_edge_tensor(label, edge_width=3):
         edge = edge.unsqueeze(1)
         edge = F.conv2d(edge, kernel, stride=1, padding=1)
     edge[edge!=0] = 1
-    edge = edge.squeeze()
+    edge = edge.squeeze(1)
     return edge
 
 
@@ -58,7 +58,7 @@ def fast_hist(a, b, n):
 
 
 def cal_one_mean_iou(image_array, label_array, num_parsing):
-    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float)
+    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float64)
     num_cor_pix = np.diag(hist)
     num_gt_pix = hist.sum(1)
     union = num_gt_pix + hist.sum(0) - num_cor_pix
@@ -172,15 +172,28 @@ class ParsingHeadLossComputation(object):
             else:
                 return parsing_logits.sum() * 0, None
 
+        valid_rows = (parsing_targets != 255).flatten(1).any(dim=1)
+        valid_logits = parsing_logits[valid_rows]
+        valid_edge_logits = edge_logits[valid_rows]
+        valid_targets = parsing_targets[valid_rows]
+
+        if valid_targets.numel() == 0:
+            zero = parsing_logits.sum() * 0
+            if not self.parsingiou_on:
+                return zero, zero, zero
+            return zero, zero, zero, torch.zeros(
+                parsing_logits.shape[0], dtype=torch.float, device=parsing_logits.device
+            )
+
         parsing_loss = F.cross_entropy(
-            parsing_logits, parsing_targets, reduction="mean", ignore_index=255
+            valid_logits, valid_targets, reduction="mean", ignore_index=255
         )
 
-        parsing_logits_iou = F.softmax(parsing_logits, dim=1)
-        parsing_iou_loss = L.lovasz_softmax(parsing_logits_iou, parsing_targets, ignore=255)
+        parsing_logits_iou = F.softmax(valid_logits, dim=1)
+        parsing_iou_loss = L.lovasz_softmax(parsing_logits_iou, valid_targets, ignore=255)
         
         # edge loss
-        edges_labels = generate_edge_tensor(parsing_targets)
+        edges_labels = generate_edge_tensor(valid_targets)
 
         pos_num = torch.sum(edges_labels == 1, dtype=torch.float)
         neg_num = torch.sum(edges_labels == 0, dtype=torch.float)
@@ -191,7 +204,7 @@ class ParsingHeadLossComputation(object):
             [weight_neg, weight_pos], dtype=torch.float, device=edge_logits.device
         )
         edge_loss = F.cross_entropy(
-            edge_logits,
+            valid_edge_logits,
             edges_labels.to(dtype=torch.long),
             weights,
             ignore_index=255,
@@ -210,16 +223,21 @@ class ParsingHeadLossComputation(object):
 
         if self.parsingiou_on:
             # TODO: use tensor for speeding up
-            pred_parsings_np = parsing_logits.detach().argmax(dim=1).cpu().numpy()
-            parsing_targets_np = parsing_targets.cpu().numpy()
+            pred_parsings_np = valid_logits.detach().argmax(dim=1).cpu().numpy()
+            parsing_targets_np = valid_targets.cpu().numpy()
 
             N = parsing_targets_np.shape[0]
-            parsingiou_targets = np.zeros(N, dtype=np.float)
+            valid_parsingiou_targets = np.zeros(N, dtype=np.float64)
 
             for _ in range(N):
                 parsing_iou = cal_one_mean_iou(parsing_targets_np[_], pred_parsings_np[_], cfg.AIParsing.NUM_PARSING)
-                parsingiou_targets[_] = np.nanmean(parsing_iou)
-            parsingiou_targets = torch.from_numpy(parsingiou_targets).to(parsing_targets.device, dtype=torch.float)
+                valid_parsingiou_targets[_] = np.nanmean(parsing_iou)
+            parsingiou_targets = torch.zeros(
+                parsing_logits.shape[0], dtype=torch.float, device=parsing_logits.device
+            )
+            parsingiou_targets[valid_rows] = torch.from_numpy(valid_parsingiou_targets).to(
+                parsing_logits.device, dtype=torch.float
+            )
 
 
         parsing_loss *= cfg.AIParsing.LOSS_WEIGHT

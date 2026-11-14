@@ -7,6 +7,7 @@ import pickle
 import time
 
 import torch
+from packaging.version import Version
 import torch.distributed as dist
 
 
@@ -118,4 +119,4 @@ def reduce_dict(input_dict, average=True):
 
 
 def is_pytorch_1_1_0_or_later():
-    return [int(_) for _ in torch.__version__.split(".")[:3]] >= [1, 1, 0]
+    return Version(torch.__version__.split("+", 1)[0]) >= Version("1.1.0")

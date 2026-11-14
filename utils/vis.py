@@ -195,7 +195,7 @@ def vis_parsing(img, parsing, colormap, show_segms=True):
 
     parsing_alpha = cfg.VIS.SHOW_PARSS.PARSING_ALPHA
     colormap = colormap_utils.dict2array(colormap)
-    parsing_color = colormap[parsing.astype(np.int)]
+    parsing_color = colormap[parsing.astype(np.int64)]
 
     border_color = cfg.VIS.SHOW_PARSS.BORDER_COLOR
     border_thick = cfg.VIS.SHOW_PARSS.BORDER_THICK

@@ -175,7 +175,7 @@ class denseposeCOCOeval:
             if iregion is None:
                 return True
 
-            bb = np.array(dt['bbox']).astype(np.int)
+            bb = np.array(dt['bbox']).astype(np.int64)
             x1, y1, x2, y2 = bb[0], bb[1], bb[0] + bb[2], bb[1] + bb[3]
             x2 = min([x2, iregion.shape[1]])
             y2 = min([y2, iregion.shape[0]])
@@ -378,7 +378,7 @@ class denseposeCOCOeval:
             if 'dp_masks' in g.keys():
                 mask = self.GetDensePoseMask(g['dp_masks'])
 
-                ref_box = np.array(g['bbox']).astype(np.int)
+                ref_box = np.array(g['bbox']).astype(np.int64)
                 w = ref_box[2]
                 h = ref_box[3]
                 w = int(np.maximum(w, 1))
@@ -404,7 +404,7 @@ class denseposeCOCOeval:
         for d in dt:
             mask = np.require(np.asarray(d['uv'][0] > 0), dtype=np.uint8, requirements=['F'])
             # uvmask_ = maskUtils.encode(uvmask)
-            ref_box = np.array(d['bbox']).astype(np.int)
+            ref_box = np.array(d['bbox']).astype(np.int64)
 
             im_h, im_w = self.size_mapping[d['image_id']]
             im_mask = np.zeros((im_h, im_w), dtype=np.uint8)
@@ -499,8 +499,8 @@ class denseposeCOCOeval:
                     dy = dt['bbox'][2]
                     dp_x = np.array(gt['dp_x']) * g_[2] / 255.
                     dp_y = np.array(gt['dp_y']) * g_[3] / 255.
-                    px = (dp_y + g_[1] - dt['bbox'][1]).astype(np.int)
-                    py = (dp_x + g_[0] - dt['bbox'][0]).astype(np.int)
+                    px = (dp_y + g_[1] - dt['bbox'][1]).astype(np.int64)
+                    py = (dp_x + g_[0] - dt['bbox'][0]).astype(np.int64)
                     #
                     pts = np.zeros(len(px))
                     pts[px >= dx] = -1;
@@ -597,8 +597,8 @@ class denseposeCOCOeval:
                     dy = dt['bbox'][2]
                     dp_x = np.array(gt['dp_x']) * g_[2] / 255.
                     dp_y = np.array(gt['dp_y']) * g_[3] / 255.
-                    px = (dp_y + g_[1] - dt['bbox'][1]).astype(np.int)
-                    py = (dp_x + g_[0] - dt['bbox'][0]).astype(np.int)
+                    px = (dp_y + g_[1] - dt['bbox'][1]).astype(np.int64)
+                    py = (dp_x + g_[0] - dt['bbox'][0]).astype(np.int64)
                     #
                     pts = np.zeros(len(px))
                     pts[px >= dx] = -1;
@@ -833,8 +833,8 @@ class denseposeCOCOeval:
                         continue
                     tps = np.logical_and(dtm, np.logical_not(dtIg))
                     fps = np.logical_and(np.logical_not(dtm), np.logical_not(dtIg))
-                    tp_sum = np.cumsum(tps, axis=1).astype(dtype=np.float)
-                    fp_sum = np.cumsum(fps, axis=1).astype(dtype=np.float)
+                    tp_sum = np.cumsum(tps, axis=1).astype(dtype=np.float64)
+                    fp_sum = np.cumsum(fps, axis=1).astype(dtype=np.float64)
                     for t, (tp, fp) in enumerate(zip(tp_sum, fp_sum)):
                         tp = np.array(tp)
                         fp = np.array(fp)

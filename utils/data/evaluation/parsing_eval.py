@@ -140,7 +140,7 @@ def voc_ap(rec, prec, use_07_metric=False):
 
 
 def cal_one_mean_iou(image_array, label_array, num_parsing):
-    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float)
+    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float64)
     num_cor_pix = np.diag(hist)
     num_gt_pix = hist.sum(1)
     union = num_gt_pix + hist.sum(0) - num_cor_pix
@@ -216,7 +216,7 @@ def eval_parsing_ap(all_parsings, all_scores, score_thresh, im_dir, ann_fn, num_
         parsings = all_parsings[image_ids[d]]
         mask0 = parsings[Local_segs_ptr[d]]
 
-        mask_pred = mask0.astype(np.int)
+        mask_pred = mask0.astype(np.int64)
 
         for i in range(len(R[0]['anno_adds'])):
             mask_gt = cv2.imread(R[0]['anno_adds'][i], 0)
