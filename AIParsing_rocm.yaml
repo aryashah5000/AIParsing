@@ -1,0 +1,19 @@
+name: aiparsing-rocm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - cython
+      - joblib
+      - matplotlib
+      - numpy
+      - opencv-python
+      - pillow
+      - pycocotools
+      - pyyaml
+      - scipy
+      - tensorboardx
+      - tqdm
+      - yacs

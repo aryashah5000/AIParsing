@@ -1,0 +1,46 @@
+ninja_required_version = 1.3
+cxx = c++
+nvcc = /usr/bin/hipcc
+
+cflags = -pthread -B /home/arya/miniconda3/envs/aiparsing-rocm/compiler_compat -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -fno-merge-constants -isystem /home/arya/miniconda3/envs/aiparsing-rocm/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013955468/work=/usr/local/src/conda/python-split-3.11.18 -fPIC -O2 -fno-merge-constants -isystem /home/arya/miniconda3/envs/aiparsing-rocm/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013955468/work=/usr/local/src/conda/python-split-3.11.18 -fPIC -DWITH_CUDA -Imaskrcnn_benchmark/csrc -I/home/arya/miniconda3/envs/aiparsing-rocm/lib/python3.11/site-packages/torch/include -I/home/arya/miniconda3/envs/aiparsing-rocm/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/home/arya/miniconda3/envs/aiparsing-rocm/lib/python3.11/site-packages/torch/include/THH -I/usr/include -I/home/arya/miniconda3/envs/aiparsing-rocm/include/python3.11 -c
+post_cflags = -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -fPIC -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -fPIC -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_C -std=c++20
+cuda_cflags = -DWITH_CUDA -Imaskrcnn_benchmark/csrc -I/home/arya/miniconda3/envs/aiparsing-rocm/lib/python3.11/site-packages/torch/include -I/home/arya/miniconda3/envs/aiparsing-rocm/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -I/home/arya/miniconda3/envs/aiparsing-rocm/lib/python3.11/site-packages/torch/include/THH -I/usr/include -I/home/arya/miniconda3/envs/aiparsing-rocm/include/python3.11 -c
+cuda_post_cflags = -D__HIP_PLATFORM_AMD__=1 -DUSE_ROCM=1 -DHIPBLAS_V2 -fPIC -DCUDA_HAS_FP16=1 -D__HIP_NO_HALF_OPERATORS__=1 -D__HIP_NO_HALF_CONVERSIONS__=1 -DHIP_ENABLE_WARP_SYNC_BUILTINS=1 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_C --offload-arch=gfx1201 -fno-gpu-rdc -std=c++20
+cuda_dlink_post_cflags = 
+sycl_dlink_post_cflags = 
+ldflags = 
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+rule cuda_compile
+  command = $nvcc  $cuda_cflags -c $in -o $out $cuda_post_cflags
+
+
+
+
+
+
+
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/cpu/ROIAlign_cpu.o: compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/cpu/ROIAlign_cpu.cpp
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/cpu/nms_cpu.o: compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/cpu/nms_cpu.cpp
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/ROIAlign_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/ROIAlign_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/ROIPool_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/ROIPool_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/SigmoidFocalLoss_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/SigmoidFocalLoss_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/deform_conv_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/deform_conv_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/deform_conv_kernel_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/deform_conv_kernel_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/deform_pool_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/deform_pool_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/deform_pool_kernel_hip.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/deform_pool_kernel_hip.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/ml_nms.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/ml_nms.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/hip/nms.o: cuda_compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/hip/nms.hip
+build /home/arya/Projects/AIParsing/build/temp.linux-x86_64-cpython-311/maskrcnn_benchmark/csrc/vision_hip.o: compile /home/arya/Projects/AIParsing/maskrcnn_benchmark/csrc/vision_hip.cpp
+
+
+
+
+
+
+
+

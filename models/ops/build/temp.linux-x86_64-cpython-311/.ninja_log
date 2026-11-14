@@ -1,0 +1,14 @@
+# ninja log v7
+1	9622	1793915997433576537	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/SigmoidFocalLoss_hip.o	e4de8c10890173eb
+1	9901	1793915997433417987	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/ROIAlign_hip.o	b0d6b8c585100a52
+1	10026	1793915997434133419	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/nms.o	d01b4cd23cf31338
+1	10120	1793915997433343457	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/PoolPointsInterp_hip.o	d598cb6468d6b03e
+1	10589	1793915997433497307	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/ROIPool_hip.o	feea691179b830ed
+1	11268	1793915997433734535	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/deform_conv_kernel_hip.o	67046e8498174701
+1	11650	1793915997433955673	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/deform_pool_kernel_hip.o	9ef771be534d0a0d
+1	11726	1793915997433836598	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/deform_pool_hip.o	4e08fa23bc58e60
+1	11836	1793915997434052205	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/ml_nms.o	9ca42e0878661613
+1	12088	1793915997433158037	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/cpu/nms_cpu.o	3db734e236c1074a
+1	12199	1793915997433648413	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/hip/deform_conv_hip.o	23ef5d1a28b9f3a5
+0	12237	1793915997432377041	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/cpu/ROIAlign_cpu.o	88cfefbffaf46adb
+2	12367	1793915997434158054	/home/arya/Projects/AIParsing/models/ops/build/temp.linux-x86_64-cpython-311/csrc/vision_hip.o	bd8dcdd3a80c6216
