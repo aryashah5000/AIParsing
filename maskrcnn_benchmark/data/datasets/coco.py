@@ -81,15 +81,21 @@ class COCODataset(torchvision.datasets.coco.CocoDetection):
         self.id_to_img_map = {k: v for k, v in enumerate(self.ids)}
 
         category_ids = self.coco.getCatIds()
-        categories = [c['name'] for c in self.coco.loadCats(category_ids)]
+        category_metadata = self.coco.loadCats(category_ids)
+        categories = [c['name'] for c in category_metadata]
         self.classes = ['__background__'] + categories
         self.ann_types = ann_types
+        self.parsing_names = category_metadata[0].get('parsing') if len(category_metadata) == 1 else None
         if 'parsing' in self.ann_types:
-            set_flip(self.root)
+            set_flip(self.root, self.parsing_names)
 
         self._transforms = transforms
 
     def __getitem__(self, idx):
+        if 'parsing' in self.ann_types:
+            # Windows spawns fresh workers: module globals initialized in the
+            # parent constructor are not inherited by the unpickled dataset.
+            set_flip(self.root, self.parsing_names)
         img, anno = super(COCODataset, self).__getitem__(idx)
 
         # filter crowd annotations

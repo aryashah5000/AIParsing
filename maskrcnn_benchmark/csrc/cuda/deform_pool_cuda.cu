@@ -8,7 +8,7 @@
 #include <ATen/ATen.h>
 #include <ATen/cuda/CUDAContext.h>
 
-#include <hip/hip_runtime.h>
+#include <cuda_runtime.h>
 
 #include <vector>
 #include <iostream>

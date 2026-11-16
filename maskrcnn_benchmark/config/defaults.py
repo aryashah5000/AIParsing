@@ -605,6 +605,15 @@ _C.SOLVER.WARMUP_METHOD = "linear"
 
 _C.SOLVER.CHECKPOINT_PERIOD = 10000
 _C.SOLVER.TEST_PERIOD = 0
+_C.SOLVER.EARLY_STOPPING = CN()
+_C.SOLVER.EARLY_STOPPING.ENABLED = False
+# Count validation evaluations, not iterations; mIoU uses the 0–1 scale.
+_C.SOLVER.EARLY_STOPPING.PATIENCE = 5
+_C.SOLVER.EARLY_STOPPING.MIN_DELTA = 0.001
+_C.SOLVER.EARLY_STOPPING.MIN_ITERATIONS = 10000
+# Empty keeps the canonical sibling *_seg directory. Relative paths resolve
+# against the dataset root's parent (e.g. val_parsing for the IH-10K converter).
+_C.SOLVER.EARLY_STOPPING.GROUND_TRUTH_DIRECTORY = ""
 # Number of images per batch
 # This is global, so if we have 8 GPUs and IMS_PER_BATCH = 16, each GPU will
 # see 2 images per batch

@@ -48,7 +48,7 @@ def generate_edge_tensor(label, edge_width=3):
         edge = edge.unsqueeze(1)
         edge = F.conv2d(edge, kernel, stride=1, padding=1)
     edge[edge!=0] = 1
-    edge = edge.squeeze()
+    edge = edge.squeeze(1)
     return edge
 
 
@@ -58,11 +58,11 @@ def fast_hist(a, b, n):
 
 
 def cal_one_mean_iou(image_array, label_array, num_parsing):
-    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float)
+    hist = fast_hist(label_array, image_array, num_parsing).astype(np.float64)
     num_cor_pix = np.diag(hist)
     num_gt_pix = hist.sum(1)
     union = num_gt_pix + hist.sum(0) - num_cor_pix
-    iu = num_cor_pix / (num_gt_pix + hist.sum(0) - num_cor_pix)
+    iu = np.divide(num_cor_pix, union, out=np.full_like(union, np.nan), where=union > 0)
     return iu
 
 
@@ -118,6 +118,13 @@ class ParsingHeadLossComputation(object):
     def prepare_targets(self, proposals, targets):
         all_positive_proposals = []
         for proposals_per_image, targets_per_image in zip(proposals, targets):
+            if len(proposals_per_image) == 0:
+                proposals_per_image.add_field(
+                    'parsing_targets', torch.empty((0,) + tuple(self.resolution),
+                                                   dtype=torch.int64, device=proposals_per_image.bbox.device)
+                )
+                all_positive_proposals.append(proposals_per_image)
+                continue
             matched_targets = self.match_targets_to_proposals(
                 proposals_per_image, targets_per_image
             )
@@ -166,11 +173,14 @@ class ParsingHeadLossComputation(object):
         parsing_targets = cat(parsing_targets, dim=0)
 
         #parsing loss
-        if parsing_targets.numel() == 0:
-            if not self.parsingiou_on:
-                return parsing_logits.sum() * 0
-            else:
-                return parsing_logits.sum() * 0, None
+        if parsing_targets.numel() == 0 or not (parsing_targets != 255).any():
+            # A mean over no supervised pixels is undefined. Keep both output
+            # heads connected to autograd while contributing no gradient.
+            zero_parsing = parsing_logits.sum() * 0
+            losses = (zero_parsing, zero_parsing, edge_logits.sum() * 0)
+            if self.parsingiou_on:
+                return losses + (parsing_logits.new_empty((0,)),)
+            return losses
 
         parsing_loss = F.cross_entropy(
             parsing_logits, parsing_targets, reduction="mean", ignore_index=255
@@ -181,15 +191,17 @@ class ParsingHeadLossComputation(object):
         
         # edge loss
         edges_labels = generate_edge_tensor(parsing_targets)
+        edges_labels[parsing_targets == 255] = 255
 
         pos_num = torch.sum(edges_labels == 1, dtype=torch.float)
         neg_num = torch.sum(edges_labels == 0, dtype=torch.float)
 
-        weight_pos = neg_num / (pos_num + neg_num)
-        weight_neg = pos_num / (pos_num + neg_num)
-        weights = torch.tensor(
-            [weight_neg, weight_pos], dtype=torch.float, device=edge_logits.device
-        )
+        # Balanced weights are undefined for a missing class: its complement
+        # would assign zero weight to every observed pixel. Use ordinary CE.
+        weights = None
+        if pos_num > 0 and neg_num > 0:
+            counts = torch.stack((neg_num, pos_num))
+            weights = 1 - counts / counts.sum()
         edge_loss = F.cross_entropy(
             edge_logits,
             edges_labels.to(dtype=torch.long),
@@ -214,11 +226,13 @@ class ParsingHeadLossComputation(object):
             parsing_targets_np = parsing_targets.cpu().numpy()
 
             N = parsing_targets_np.shape[0]
-            parsingiou_targets = np.zeros(N, dtype=np.float)
+            parsingiou_targets = np.zeros(N, dtype=np.float32)
 
             for _ in range(N):
-                parsing_iou = cal_one_mean_iou(parsing_targets_np[_], pred_parsings_np[_], cfg.AIParsing.NUM_PARSING)
-                parsingiou_targets[_] = np.nanmean(parsing_iou)
+                parsing_iou = cal_one_mean_iou(pred_parsings_np[_], parsing_targets_np[_], cfg.AIParsing.NUM_PARSING)
+                present = np.isfinite(parsing_iou)
+                if np.any(present):
+                    parsingiou_targets[_] = parsing_iou[present].mean()
             parsingiou_targets = torch.from_numpy(parsingiou_targets).to(parsing_targets.device, dtype=torch.float)
 
 

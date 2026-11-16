@@ -3,6 +3,11 @@
 
 import os
 
+INCLUSIVE_ROOT = os.environ.get(
+    "AIPARSING_INCLUSIVE_ROOT",
+    "InclusiveHuman-10k",
+)
+
 
 class DatasetCatalog(object):
     DATA_DIR = "datasets"
@@ -132,7 +137,25 @@ class DatasetCatalog(object):
         "LV-MHP-v2_test": {  # new addition by zsy
             "img_dir": "LV-MHP-v2/test_img",
             "ann_file": "LV-MHP-v2/annotations/LV_MHP_V2_val_test.json",
-        }
+        },
+        "InclusiveHuman10k_train": {
+            "img_dir": os.path.join(INCLUSIVE_ROOT, "train_img"),
+            "ann_file": os.path.join(
+                INCLUSIVE_ROOT, "annotations", "train.json"
+            ),
+        },
+        "InclusiveHuman10k_val": {
+            "img_dir": os.path.join(INCLUSIVE_ROOT, "val_img"),
+            "ann_file": os.path.join(
+                INCLUSIVE_ROOT, "annotations", "val.json"
+            ),
+        },
+        "InclusiveHuman10k_test": {
+            "img_dir": os.path.join(INCLUSIVE_ROOT, "test_img"),
+            "ann_file": os.path.join(
+                INCLUSIVE_ROOT, "annotations", "test.json"
+            ),
+        },
 
     }
 
@@ -140,7 +163,8 @@ class DatasetCatalog(object):
     def get(name):
 
 
-        if "CIHP" in name or "coco" in name or "LV-MHP" in name :
+        if ("CIHP" in name or "coco" in name or "LV-MHP" in name
+                or "InclusiveHuman10k" in name):
             
             data_dir = DatasetCatalog.DATA_DIR
             attrs = DatasetCatalog.DATASETS[name]

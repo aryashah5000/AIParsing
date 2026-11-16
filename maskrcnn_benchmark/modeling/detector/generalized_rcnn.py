@@ -135,7 +135,7 @@ class GeneralizedRCNN(nn.Module):
         if len(result[0]) == 0:
             return result
         with torch.no_grad():
-            x, result, loss_parsing,loss_edge = self.ParsingHead(conv_features, result, targets=None)
+            x, result, loss_parsing = self.ParsingHead(conv_features, result, targets=None)
 
         return result
 

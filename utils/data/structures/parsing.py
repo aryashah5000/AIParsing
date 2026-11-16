@@ -174,14 +174,22 @@ def get_parsing(root_dir, parsing_name):
     return cv2.imread(parsing_path, 0)
 
 
-def set_flip(root_dir):
+def set_flip(root_dir, parsing_names=None):
     global FLIP_MAP
+    if parsing_names:
+        name_to_id = {name: index for index, name in enumerate(parsing_names)}
+        pairs = tuple((index, name_to_id['right-' + name[5:]])
+                      for name, index in name_to_id.items()
+                      if name.startswith('left-') and 'right-' + name[5:] in name_to_id)
+        if pairs:
+            FLIP_MAP = pairs
+            return
     if 'CIHP' in root_dir:
         FLIP_MAP = ([14, 15], [16, 17], [18, 19])
     elif 'MHP-v2' in root_dir:
         FLIP_MAP = ([5, 6], [7, 8], [22, 23], [24, 25], [26, 27], [28, 29], [30, 31], [32, 33])
     else:
-        raise NotImplementedError("Only CIHP, MHP-v2 implemented")
+        FLIP_MAP = ()
 
 
 def parsing_on_boxes(parsing, rois, heatmap_size):

@@ -28,6 +28,14 @@ from maskrcnn_benchmark.utils.miscellaneous import mkdir
 
 
 def train(cfg, local_rank, distributed):
+    early_stopping = cfg.SOLVER.EARLY_STOPPING.ENABLED
+    if early_stopping:
+        if cfg.SOLVER.TEST_PERIOD <= 0 or len(cfg.DATASETS.TEST) != 1 or not cfg.MODEL.PARSING_ON:
+            raise ValueError('Parsing early stopping requires TEST_PERIOD > 0 and one validation dataset')
+        if set(cfg.DATASETS.TRAIN) & set(cfg.DATASETS.TEST):
+            raise ValueError('Early stopping requires a held-out validation dataset')
+        if not cfg.OUTPUT_DIR:
+            raise ValueError('Early stopping requires OUTPUT_DIR to save the best checkpoint')
     model = build_detection_model(cfg)
     device = torch.device(cfg.MODEL.DEVICE)
     model.to(device)
@@ -68,7 +76,21 @@ def train(cfg, local_rank, distributed):
     )
 
     test_period = cfg.SOLVER.TEST_PERIOD
-    if test_period > 0:
+    if early_stopping:
+        # Every rank builds the same full loader; only rank zero evaluates.
+        # make_data_loader divides batch size by world size even without DDP.
+        validation_cfg = cfg.clone()
+        validation_cfg.defrost()
+        # The detector drops empty image results, so keep one image per batch
+        # to preserve an unambiguous image-to-prediction correspondence.
+        validation_cfg.TEST.IMS_PER_BATCH = torch.distributed.get_world_size() if distributed else 1
+        if os.name == 'nt':
+            # Training workers remain alive during validation. Avoid spawning
+            # another set that maps the large CUDA DLLs into each process.
+            validation_cfg.DATALOADER.NUM_WORKERS = 0
+        validation_cfg.freeze()
+        data_loader_val = make_data_loader(validation_cfg, is_train=False, is_distributed=False)[0]
+    elif test_period > 0:
         data_loader_val = make_data_loader(cfg, is_train=False, is_distributed=distributed, is_for_period=True)
     else:
         data_loader_val = None

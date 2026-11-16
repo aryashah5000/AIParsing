@@ -1,0 +1,6 @@
+# Workspace-local environments, compiler toolchains and package downloads.
+.runtime/
+.cache/
+checkpoints/
+CIHP-20261107T085105Z-1-001/CIHP/
+InclusiveHuman-10K-aiparsing/

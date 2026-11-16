@@ -30,6 +30,8 @@ def get_extensions():
     extension = CppExtension
 
     extra_compile_args = {"cxx": []}
+    if os.name == "nt":
+        extra_compile_args["cxx"] += ["/Zc:preprocessor", "/std:c++17"]
     define_macros = []
 
     has_accelerator = torch.cuda.is_available() and CUDA_HOME is not None
@@ -40,6 +42,9 @@ def get_extensions():
         define_macros += [("WITH_CUDA", None)]
         if torch.version.hip is None:
             extra_compile_args["nvcc"] = [
+                "-Xcompiler",
+                "/Zc:preprocessor",
+                "-std=c++17",
                 "-DCUDA_HAS_FP16=1",
                 "-D__CUDA_NO_HALF_OPERATORS__",
                 "-D__CUDA_NO_HALF_CONVERSIONS__",

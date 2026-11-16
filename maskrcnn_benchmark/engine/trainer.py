@@ -12,6 +12,23 @@ from maskrcnn_benchmark.utils.metric_logger import MetricLogger
 from maskrcnn_benchmark.data import make_data_loader
 from maskrcnn_benchmark.utils.comm import get_world_size, synchronize, is_pytorch_1_1_0_or_later
 from maskrcnn_benchmark.engine.inference import inference
+from maskrcnn_benchmark.engine.early_stopping import EarlyStopping
+from maskrcnn_benchmark.engine.validation import validation_miou
+from maskrcnn_benchmark.utils.comm import all_gather, is_main_process
+
+
+def _check_finite(named_tensors, kind, iteration, device):
+    names, tensors = zip(*named_tensors) if named_tensors else ((), ())
+    flags = torch.stack([torch.isfinite(tensor).all() for tensor in tensors]) if tensors else torch.ones(1, dtype=torch.bool, device=device)
+    valid = flags.all().to(dtype=torch.int32)
+    if get_world_size() > 1:
+        # All ranks must stop together, before any subsequent DDP collective.
+        dist.all_reduce(valid, op=dist.ReduceOp.MIN)
+    if not valid.item():
+        invalid = [name for name, finite in zip(names, flags.tolist()) if not finite]
+        detail = ', '.join(invalid) if invalid else 'on another distributed rank'
+        raise RuntimeError('Non-finite {} at iteration {}: {}'.format(kind, iteration, detail))
+
 
 def reduce_loss_dict(loss_dict):
     """
@@ -56,6 +73,16 @@ def do_train(
     meters = MetricLogger(delimiter="  ")
     max_iter = len(data_loader)
     start_iter = arguments["iteration"]
+    stopping = None
+    if cfg.SOLVER.EARLY_STOPPING.ENABLED:
+        if test_period <= 0 or data_loader_val is None:
+            raise ValueError('Early stopping requires TEST_PERIOD > 0 and a validation loader')
+        options = cfg.SOLVER.EARLY_STOPPING
+        stopping = EarlyStopping(options.PATIENCE, options.MIN_DELTA,
+                                 options.MIN_ITERATIONS, arguments.get('early_stopping'))
+        if stopping.state_dict().get('stopped'):
+            logger.info('Checkpoint already reached early stopping; no updates performed')
+            return
     model.train()
     start_training_time = time.time()
     end = time.time()
@@ -83,6 +110,7 @@ def do_train(
         loss_dict = model(images, targets)
 
         losses = sum(loss for loss in loss_dict.values())
+        _check_finite(list(loss_dict.items()) + [('total_loss', losses)], 'loss', iteration, device)
 
         # reduce losses over all GPUs for logging purposes
         loss_dict_reduced = reduce_loss_dict(loss_dict)
@@ -91,6 +119,8 @@ def do_train(
 
         optimizer.zero_grad()
         losses.backward()
+        _check_finite([(name, parameter.grad) for name, parameter in model.named_parameters()
+                       if parameter.grad is not None], 'gradients', iteration, device)
         optimizer.step()
 
         if pytorch_1_1_0_or_later:
@@ -121,9 +151,36 @@ def do_train(
                     memory=torch.cuda.max_memory_allocated() / 1024.0 / 1024.0,
                 )
             )
-        if iteration % checkpoint_period == 0:
+        stop = False
+        evaluated = False
+        if stopping is not None and (iteration % test_period == 0 or iteration == max_iter):
+            # Preserve completed updates even if validation fails to start.
             checkpointer.save("model_{:07d}".format(iteration), **arguments)
-        if data_loader_val is not None and test_period > 0 and iteration % test_period == 0 and iteration != 0:
+            # Evaluate the complete split once on rank zero. Unwrap DDP so other
+            # ranks can wait without participating in forward collectives.
+            result = None
+            if is_main_process():
+                try:
+                    validation_model = model.module if hasattr(model, 'module') else model
+                    score = validation_miou(cfg, validation_model, data_loader_val, device)
+                    result = (score, None)
+                except Exception as error:
+                    result = (None, str(error))
+            score, error = all_gather(result)[0]
+            if error is not None:
+                raise RuntimeError('Parsing validation failed: ' + error)
+            improved, stop = stopping.update(
+                score, iteration, tuple(group['lr'] for group in optimizer.param_groups)
+            )
+            arguments['early_stopping'] = stopping.state_dict()
+            logger.info('Validation iter %d: mIoU=%.6f, best=%.6f, patience=%d/%d',
+                        iteration, score, stopping.state_dict()['best_score'],
+                        stopping.state_dict()['bad_evaluations'], stopping.patience)
+            if improved:
+                checkpointer.save('model_best', **arguments)
+            evaluated = True
+            end = time.time()
+        elif stopping is None and data_loader_val is not None and test_period > 0 and iteration % test_period == 0 and iteration != 0:
             meters_val = MetricLogger(delimiter="  ")
             synchronize()
             _ = inference(  # The result can be used for additional logging, e. g. for TensorBoard
@@ -170,13 +227,18 @@ def do_train(
                     memory=torch.cuda.max_memory_allocated() / 1024.0 / 1024.0,
                 )
             )
-        if iteration == max_iter:
+        if evaluated or (checkpoint_period > 0 and iteration % checkpoint_period == 0):
+            checkpointer.save("model_{:07d}".format(iteration), **arguments)
+        if iteration == max_iter or stop:
             checkpointer.save("model_final", **arguments)
+        if stop:
+            logger.info('Early stopping at iteration %d; use model_best.pth for evaluation', iteration)
+            break
 
     total_training_time = time.time() - start_training_time
     total_time_str = str(datetime.timedelta(seconds=total_training_time))
     logger.info(
         "Total training time: {} ({:.4f} s / it)".format(
-            total_time_str, total_training_time / (max_iter)
+            total_time_str, total_training_time / max(1, arguments['iteration'] - start_iter)
         )
     )

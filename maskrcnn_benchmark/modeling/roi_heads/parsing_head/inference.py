@@ -75,50 +75,59 @@ def expand_boxes(boxes, h, w):
     return boxes_exp
 
 
-def parsing_results(parsings, boxes, semseg=None):
+def _resize_parsing_labels(parsing, size, fuse=None):
+    """Resize scores and compute argmax without a resized H x W x C array."""
+    channels, height, width = parsing.shape
+    padded = np.zeros((height + 2, width + 2), dtype=np.float32)
+    labels = np.zeros((size[1], size[0]), dtype=np.uint8)
+    best = None
+    for channel in range(channels):
+        padded[1:-1, 1:-1] = parsing[channel]
+        scores = cv2.resize(padded, size, interpolation=cv2.INTER_LINEAR)
+        if fuse is not None:
+            fuse(scores, channel)
+        if best is None:
+            best = scores
+        else:
+            higher = scores > best
+            np.copyto(best, scores, where=higher)
+            labels[higher] = channel
+            del higher
+        del scores
+    return labels
+
+
+def iter_parsing_results(parsings, boxes, semseg=None):
+    """Yield one full-image label mask at a time, using only 2-D work arrays."""
     im_w, im_h = boxes.size
-    parsings = parsings.transpose((0, 2, 3, 1))
-    boxes = boxes.bbox.numpy()
-    H, W = parsings.shape[1:3]
-    N = parsings.shape[3]
+    height, width = parsings.shape[2:]
+    expanded = expand_boxes(boxes.bbox.numpy(), height, width).astype(np.int32)
+    for parsing, box in zip(parsings, expanded):
+        w, h = max(int(box[2] - box[0] + 1), 1), max(int(box[3] - box[1] + 1), 1)
+        x0, x1 = max(int(box[0]), 0), min(int(box[2]) + 1, im_w)
+        y0, y1 = max(int(box[1]), 0), min(int(box[3]) + 1, im_h)
+        result = np.zeros((im_h, im_w), dtype=np.uint8)
+        if x1 > x0 and y1 > y0:
+            crop = (slice(y0 - box[1], y1 - box[1]), slice(x0 - box[0], x1 - box[0]))
+            labels = _resize_parsing_labels(parsing, (w, h))
+            if semseg is not None:
+                foreground = labels[crop] > 0
 
-    boxes = expand_boxes(boxes, H, W)
-    boxes = boxes.astype(np.int32)
-    padded_parsing = np.zeros((H + 2, W + 2, N), dtype=np.float32)
+                def fuse(scores, channel):
+                    semantic_scores = cv2.resize(semseg[:, :, channel], (im_w, im_h),
+                                                 interpolation=cv2.INTER_LINEAR)
+                    scores[crop] += semantic_scores[y0:y1, x0:x1] * foreground * cfg.AIParsing.SEMSEG_FUSE_WEIGHT
 
-    if semseg is not None:
-        semseg = cv2.resize(semseg, (im_w, im_h), interpolation=cv2.INTER_LINEAR)
-    else:
-        semseg = np.zeros((im_h, im_w, N), dtype=np.float32)
+                del labels
+                labels = _resize_parsing_labels(parsing, (w, h), fuse)
+            result[y0:y1, x0:x1] = labels[crop]
+            del labels
+        yield result
 
-    parsing_results = []
-    for i in range(boxes.shape[0]):
-        padded_parsing[1:-1, 1:-1] = parsings[i]
-        box = boxes[i, :]
-        w = box[2] - box[0] + 1
-        h = box[3] - box[1] + 1
-        w = np.maximum(w, 1)
-        h = np.maximum(h, 1)
-        parsing = cv2.resize(padded_parsing, (w, h), interpolation=cv2.INTER_LINEAR)
-        parsing_idx = np.argmax(parsing, axis=2)
-        im_parsing = np.zeros((im_h, im_w), dtype=np.uint8)
-        x_0 = max(box[0], 0)
-        x_1 = min(box[2] + 1, im_w)
-        y_0 = max(box[1], 0)
-        y_1 = min(box[3] + 1, im_h)
 
-        mask = np.where(parsing_idx >= 1, 1, 0)
-        mask = mask[:, :, np.newaxis].repeat(N, axis=2)
-        mask = mask.astype(np.uint8)
-        cropped_semseg = semseg[y_0:y_1, x_0:x_1] * mask[(y_0 - box[1]):(y_1 - box[1]), (x_0 - box[0]):(x_1 - box[0])]
-
-        parsing[(y_0 - box[1]):(y_1 - box[1]), (x_0 - box[0]):(x_1 - box[0])] += \
-            cropped_semseg * cfg.AIParsing.SEMSEG_FUSE_WEIGHT
-        parsing = np.argmax(parsing, axis=2)
-
-        im_parsing[y_0:y_1, x_0:x_1] = parsing[(y_0 - box[1]):(y_1 - box[1]), (x_0 - box[0]):(x_1 - box[0])]
-        parsing_results.append(im_parsing)
-    return parsing_results
+def parsing_results(parsings, boxes, semseg=None):
+    # Preserve the list-returning interface used by the existing inference tools.
+    return list(iter_parsing_results(parsings, boxes, semseg))
 
 
 def parsing_post_processor():

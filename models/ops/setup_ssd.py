@@ -2,6 +2,7 @@ from Cython.Build import cythonize
 from Cython.Distutils import build_ext
 from setuptools import Extension
 from setuptools import setup
+import os
 
 import numpy as np
 
@@ -17,13 +18,13 @@ ext_modules = [
     Extension(
         name='cython_bbox',
         sources=['cython_bbox.pyx'],
-        extra_compile_args=['-Wno-cpp'],
+        extra_compile_args=[] if os.name == 'nt' else ['-Wno-cpp'],
         include_dirs=[numpy_include]
     ),
     Extension(
         name='cython_nms',
         sources=['cython_nms.pyx'],
-        extra_compile_args=['-Wno-cpp'],
+        extra_compile_args=[] if os.name == 'nt' else ['-Wno-cpp'],
         include_dirs=[numpy_include]
     )
 ]

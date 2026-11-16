@@ -1,0 +1,14 @@
+# ninja log v7
+12	17428	8158050203899820	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cpu/ROIAlign_cpu.obj	2a9c1f50db90781b
+7	17572	8158050203850286	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cpu/nms_cpu.obj	581e986dcbc9894c
+1	20702	8158050203801472	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/vision.obj	c5e96b13644682fb
+36	32608	8158050204145636	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/deform_pool_kernel_cuda.obj	4ddfe0d0356dc42f
+58	32716	8158050204376500	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/PoolPointsInterp_cuda.obj	18db3dc42bf0cb23
+18	32833	8158050203954201	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/deform_conv_cuda.obj	9b8591f78ef7f940
+75	32838	8158050204546534	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/ROIPool_cuda.obj	ea96439622cc45ee
+30	32873	8158050204099879	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/deform_pool_cuda.obj	f82cd8ccc2dcfeb0
+51	32897	8158050204302381	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/nms.obj	2ed3e395419a81dc
+43	32898	8158050204206671	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/ml_nms.obj	63fde02eb2aca15c
+67	33220	8158050204454079	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/ROIAlign_cuda.obj	fde24089d4a4cfd5
+24	33306	8158050204032818	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/deform_conv_kernel_cuda.obj	d490b719b9f3e8f0
+5	14761	8158051580942182	C:/Projects/AIParsing/models/ops/build/temp.win-amd64-3.7/Release/Projects/AIParsing/models/ops/csrc/cuda/SigmoidFocalLoss_cuda.obj	c53c26a58d1744b1

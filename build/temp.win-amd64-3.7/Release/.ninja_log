@@ -1,0 +1,13 @@
+# ninja log v7
+7	15858	8158041308151805	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cpu/nms_cpu.obj	90e2418d995566b4
+12	15870	8158041308256542	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cpu/ROIAlign_cpu.obj	accba5052e9171d
+1	18483	8158041308151805	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/vision.obj	93e1f34e05484e28
+63	28992	8158041308773124	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/ROIPool_cuda.obj	293c558b327f55d8
+41	29004	8158041308535011	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/ml_nms.obj	9d0fe2c5e566645a
+29	29021	8158041308435925	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/deform_pool_cuda.obj	60b4e526150117e7
+47	29035	8158041308565331	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/nms.obj	275498676a5913c
+71	29046	8158041308847004	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/SigmoidFocalLoss_cuda.obj	caab12e2b2eccccd
+18	29100	8158041308310673	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/deform_conv_cuda.obj	466261bfffda7ca3
+35	29159	8158041308491540	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/deform_pool_kernel_cuda.obj	e9bdb555a25eb0c4
+55	29181	8158041308684684	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/ROIAlign_cuda.obj	a7e756408e27dd0c
+23	29482	8158041308373131	C:/Projects/AIParsing/build/temp.win-amd64-3.7/Release/maskrcnn_benchmark/csrc/cuda/deform_conv_kernel_cuda.obj	675c9832b47529e3

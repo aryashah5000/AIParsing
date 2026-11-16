@@ -1,0 +1,33 @@
+# Python/runtime dependencies. Native compilation additionally needs CUDA 11.1
+# and MSVC v14.27; see docs/cuda111-environment.md.
+name: aiparsing-cu111
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7.12
+  - pip
+  - setuptools<60
+  - wheel
+  - numpy=1.21
+  - scipy=1.7
+  - pyyaml=5.4
+  - cython=0.29
+  - ninja
+  - pycocotools
+  - matplotlib
+  - scikit-image
+  - pip:
+      - --find-links https://download.pytorch.org/whl/torch_stable.html
+      - torch==1.8.1+cu111
+      - torchvision==0.9.1+cu111
+      - Pillow==8.2.0
+      - opencv-python==4.5.2.54
+      - tensorboardx==2.5.1
+      - tqdm==4.62.3
+      - yacs==0.1.8
+      - yapf==0.31.0
+      - timm==0.3.2
+      - protobuf==3.20.1
+      - joblib==1.0.1
+      - h5py==3.4.0

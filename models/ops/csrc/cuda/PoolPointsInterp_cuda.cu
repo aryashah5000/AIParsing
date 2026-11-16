@@ -1,7 +1,7 @@
 #include <ATen/ATen.h>
 #include <ATen/cuda/CUDAContext.h>
 
-#include <hip/hip_runtime.h>
+#include <cuda_runtime.h>
 
 #define THCCeilDiv(a, b) (((a) + (b) - 1) / (b))
 #define THCudaCheck AT_CUDA_CHECK

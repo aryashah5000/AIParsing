@@ -1,3 +1,4 @@
+import os
 import os.path as osp
 
 # Root directory of project
@@ -5,6 +6,10 @@ ROOT_DIR = osp.abspath(osp.join(osp.dirname(__file__), '..', '..'))
 
 # Path to data dir
 _DATA_DIR = osp.abspath(osp.join(ROOT_DIR, 'datasets'))
+_INCLUSIVE_ROOT = os.environ.get(
+    'AIPARSING_INCLUSIVE_ROOT',
+    osp.join(_DATA_DIR, 'InclusiveHuman-10k'),
+)
 
 # Required dataset entry keys
 _IM_DIR = 'image_directory'
@@ -137,5 +142,17 @@ COMMON_DATASETS = {
             _DATA_DIR + '/PASCAL-Person-Part/test_img',
         _ANN_FN:
             _DATA_DIR + '/PASCAL-Person-Part/annotations/pascal_person_part_test.json',
-    }
+    },
+    'InclusiveHuman10k_train': {
+        _IM_DIR: osp.join(_INCLUSIVE_ROOT, 'train_img'),
+        _ANN_FN: osp.join(_INCLUSIVE_ROOT, 'annotations', 'train.json'),
+    },
+    'InclusiveHuman10k_val': {
+        _IM_DIR: osp.join(_INCLUSIVE_ROOT, 'val_img'),
+        _ANN_FN: osp.join(_INCLUSIVE_ROOT, 'annotations', 'val.json'),
+    },
+    'InclusiveHuman10k_test': {
+        _IM_DIR: osp.join(_INCLUSIVE_ROOT, 'test_img'),
+        _ANN_FN: osp.join(_INCLUSIVE_ROOT, 'annotations', 'test.json'),
+    },
 }

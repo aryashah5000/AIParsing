@@ -77,6 +77,6 @@ class ParsingHead(torch.nn.Module):
         
         if cfg.AIParsing.PARSINGIOU_ON:
             _, result = self.ParsingIoU(x, result, parsing_logits, None)
-            return roi_feature, result, {},{}
+            return roi_feature, result, {}
         else:
-            return roi_feature, result, {},{}
+            return roi_feature, result, {}

@@ -44,6 +44,18 @@ conda env create -f AIParsing_env.yaml
 conda activate segformerhuman
 ```
 
+On Windows, the original environment file contains Linux-specific build
+records. Use the Windows-compatible variant instead:
+
+```powershell
+conda env create -f AIParsing_env_windows.yaml
+conda activate segformerhuman
+```
+
+The Windows file installs the legacy PyTorch CUDA wheels through pip because
+the old Conda PyTorch DLL package can fail to load on current Windows
+versions.
+
 If the environment already exists, use `conda activate segformerhuman` before
 running the commands above. If creation stopped while building `mmcv-full` or
 `pycocotools`, those packages were the failure: AIParsing does not use mmcv,
@@ -58,34 +70,63 @@ conda activate segformerhuman
 The launchers now stop with an actionable message instead of cascading shell
 errors when the environment is wrong.
 
-## Reproducing CIHP and grouped mIoU
+## Reproducing InclusiveHuman-10k grouped mIoU
 
-This repository contains the AIParsing implementation; it does not contain
-UniParser or InclusiveHuman-10k annotations. The provided CIHP archive has the
-standard 20 CIHP labels and therefore cannot produce disability-related
-mIoU. It can still be used to reproduce the CIHP baseline:
+The InclusiveHuman-10k release is not bundled. Convert or arrange it in the
+same COCO-style layout used by AIParsing:
 
-```bash
-bash tools/setup_CIHP.sh ./CIHP-20261030T004640Z-1-001/CIHP
-bash train_CIHP_R50_75epoch.sh
-bash test_CIHP_R50_75epoch.sh
+```
+InclusiveHuman-10k/
+  train_img/  val_img/  test_img/
+  train_parsing/  val_parsing/  test_parsing/
+  train_seg/  val_seg/  test_seg/
+  annotations/InclusiveHuman10k_{train,val,test}.json
 ```
 
-For InclusiveHuman-10k, point `--ground-truth` and `--annotation-file` at that
-dataset and pass its exact taxonomy names. The evaluator reports the overall,
-disability-related, and common-class mIoU from the same pixel confusion matrix:
+Each annotation must contain `images`, `annotations`, and `categories`; each
+instance annotation must have a `parsing` filename. AIParsing parsing labels
+must be zero-based and correspond to the sorted category order. Set the root
+before running (the Windows equivalent is `$env:AIPARSING_INCLUSIVE_ROOT =
+...`):
+
+The downloaded InclusiveHuman-10k release is semantic COCO data, so convert
+it before training. Run this from the activated `segformerhuman` environment:
+
+```powershell
+python tools\convert_inclusivehuman10k.py `
+  --source-root "C:\Projects\AIParsing\InclusiveHuman-10K" `
+  --output-root "C:\Projects\AIParsing\InclusiveHuman-10K-aiparsing"
+$env:AIPARSING_INCLUSIVE_ROOT = `
+  "C:\Projects\AIParsing\InclusiveHuman-10K-aiparsing"
+```
+
+The converter creates one person instance per image, writes zero-based parsing
+PNG masks, and preserves the 62-category taxonomy as parsing channels.
+
+```bash
+export AIPARSING_INCLUSIVE_ROOT=/data/InclusiveHuman-10k
+bash train_InclusiveHuman10k_R101_75epoch.sh \
+  AIParsing.NUM_PARSING <number-of-categories>
+bash test_InclusiveHuman10k_R101_75epoch.sh \
+  MODEL.WEIGHT checkpoints/InclusiveHuman10k_R101_75epoch/model_final.pth
+```
+
+After inference, compare the generated `parsing_predict` PNGs with the
+dataset's semantic validation masks. Pass the exact category names from the
+InclusiveHuman-10k annotation (do not infer them from the example):
 
 ```bash
 python tools/evaluate_grouped_miou.py \
-  --predictions checkpoints/CIHP_R50_75epoch/test/parsing_predict \
-  --ground-truth datasets/CIHP/val_seg \
-  --annotation-file datasets/CIHP/annotations/CIHP_val.json \
-  --common-classes Face \
-  --disability-classes Prosthetic-arm
+  --predictions checkpoints/InclusiveHuman10k_R101_75epoch/test/parsing_predict \
+  --ground-truth /data/InclusiveHuman-10k/val_seg \
+  --annotation-file /data/InclusiveHuman-10k/annotations/InclusiveHuman10k_val.json \
+  --common-classes <common-class-1> <common-class-2> \
+  --disability-classes <disability-class-1> <disability-class-2>
 ```
 
-The final example intentionally fails on CIHP because `Prosthetic-arm` is not
-a CIHP class; replace both groups with labels from InclusiveHuman-10k.
+The evaluator uses one accumulated pixel confusion matrix and prints
+`overall_miou`, `disability_miou`, and `common_miou`. Use
+`--exclude-classes background` if the published metric excludes background.
 
 ### AMD ROCm
 
