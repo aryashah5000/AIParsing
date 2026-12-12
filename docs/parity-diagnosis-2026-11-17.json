@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-17",
+  "image_ids": [
+    8,
+    23,
+    46,
+    49
+  ],
+  "passes_per_process": 3,
+  "processes": 2,
+  "all_captured_values_bitwise_equal": true,
+  "captured_stages": [
+    "input",
+    "backbone",
+    "roi_align",
+    "parsing_logits",
+    "boxes",
+    "scores",
+    "prediction"
+  ],
+  "scope": "Only validation IDs 8, 23, 46, 49; not a full-set repeatability claim",
+  "native_operator_tests": "3 passed, 52 subtests passed; includes multiclass NMS at 0,1,63,64,65,127,129,257 boxes and IoU thresholds 0.3,0.5,0.7",
+  "regressions": "29 passed, 58 subtests passed",
+  "windows_reference_available": false,
+  "cross_platform_root_cause_established": false,
+  "cross_platform_tolerance_changed": false,
+  "study_floor_changed": false
+}

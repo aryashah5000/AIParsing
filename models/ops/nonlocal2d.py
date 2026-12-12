@@ -134,6 +134,10 @@ class NonLocal2d(nn.Module):
         # theta_x=>(n, c, h, w)->(n, c, hw)->(n, hw, c)
         theta_x = self.theta(x).view(batch_size, self.dim_inner, -1)
         theta_x = theta_x.permute(0, 2, 1)
+        if self.use_scale:
+            # Scaling after matmul cannot recover an overflowing dot product.
+            # Apply the same attention temperature before accumulation instead.
+            theta_x = theta_x * (self.dim_inner ** -.5)
 
         if self.use_maxpool:
             pool_x = self.pool(x)
@@ -145,11 +149,7 @@ class NonLocal2d(nn.Module):
 
         # theta_phi=>(n, hw, c) * (n, c, hw/4)->(n, hw, hw/4)
         theta_phi = torch.matmul(theta_x, phi_x)
-        if self.use_scale:
-            theta_phi_sc = theta_phi * (self.dim_inner ** -.5)
-        else:
-            theta_phi_sc = theta_phi
-        p_x = F.softmax(theta_phi_sc, dim=-1)
+        p_x = F.softmax(theta_phi, dim=-1)
 
         # y=>(n, c, hw/4) * (n, hw/4, hw)->(n, c, hw)->(n, c, h, w)
         p_x = p_x.permute(0, 2, 1)

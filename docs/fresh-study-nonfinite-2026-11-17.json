@@ -1,0 +1,18 @@
+{
+  "reported_failure_iteration": 268,
+  "original_completed_updates_logged": 267,
+  "original_checkpoint_available": false,
+  "reproduced_original_failure": false,
+  "bounded_replays": {
+    "synchronized_forward_checks": 320,
+    "without_forward_hooks": 600
+  },
+  "recovery_test": {
+    "injected_failure_iteration": 2,
+    "last_completed_update_saved": 1,
+    "resumed_same_image_indices": true,
+    "completed_after_fault_removed": 4
+  },
+  "objective_or_lr_changed": false,
+  "bad_batches_skipped": false
+}

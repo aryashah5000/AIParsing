@@ -1,0 +1,13 @@
+{
+  "disposable_updates": 4,
+  "interruption_after": 2,
+  "sample_stream_and_shapes_identical": true,
+  "python_numpy_torch_cuda_random_states_identical": true,
+  "pending_validation_recovered_on_resume": true,
+  "diagnostic_validation_metrics_identical": true,
+  "resume_vs_uninterrupted_max_absolute_weight_difference": 2.8517097234725952e-06,
+  "uninterrupted_repeat_max_absolute_weight_difference": 1.560058444738388e-05,
+  "gpu_training_bitwise_identical": false,
+  "cpu_resume_test_bitwise_identical": true,
+  "scope": "GPU training shows numerical variation even between uninterrupted repeats. This verifies stream/state recovery, not GPU bitwise determinism. One-image validation is diagnostic only."
+}

@@ -2,6 +2,14 @@
 
 Written November 16, 2026. Read this before continuing work. All paths below are repository-relative unless stated otherwise.
 
+**November 17 update:** The user redirected the next comparison to matched
+fresh initialization instead of fine-tuning from 60k. See
+[the revised study direction](fresh-initialization-study-2026-11-17.md).
+The user confirmed an ImageNet-pretrained R50 backbone with fresh heads and
+the equally trained fresh baseline as the common-class reference, replacing
+the old absolute floor for the new study. Preserve this handoff as historical
+context rather than launching its superseded 60k pilot automatically.
+
 ## Immediate instruction to the next agent
 
 The user has completed a grilling interview and explicitly confirmed the shared plan below. They then requested this handoff because they may resume on Linux tomorrow. Continue from this agreement; do not restart the interview or ask for approval of the same plan again. Discover the Linux environment, prepare migration, and make the agreed first pilot concrete. Ask only for genuinely missing decisions. No model changes or experiment training were launched in this conversation; only read-only diagnostics and this documentation were produced.

@@ -1,0 +1,63 @@
+{
+  "fresh-benchmark-combined-b1-fast": {
+    "measured_updates": 40,
+    "seconds_per_update_mean": 0.5574368800524099,
+    "seconds_per_update_median": 0.4577897029957967,
+    "peak_allocated_gib": 1.4835634231567383,
+    "peak_reserved_gib": 1.70703125,
+    "batch_size": 1,
+    "miopen_find_mode": "2",
+    "data_seconds_mean": 0.12385015887630288,
+    "compute_seconds_mean": 0.43358672117610697
+  },
+  "fresh-benchmark-baseline-b1-fast": {
+    "measured_updates": 40,
+    "seconds_per_update_mean": 0.5924603045488765,
+    "seconds_per_update_median": 0.508414530500886,
+    "peak_allocated_gib": 1.4835634231567383,
+    "peak_reserved_gib": 1.70703125,
+    "batch_size": 1,
+    "miopen_find_mode": "2",
+    "data_seconds_mean": 0.1262745758765959,
+    "compute_seconds_mean": 0.4661857286722807
+  },
+  "fresh-benchmark-combined-b4-fast": {
+    "measured_updates": 15,
+    "seconds_per_update_mean": 2.2687770398003826,
+    "seconds_per_update_median": 2.1581455830018967,
+    "peak_allocated_gib": 4.577873706817627,
+    "peak_reserved_gib": 5.8203125,
+    "batch_size": 4,
+    "miopen_find_mode": "2",
+    "data_seconds_mean": 0.5775373141339515,
+    "compute_seconds_mean": 1.691239725666431
+  },
+  "paired_benchmark_sample_order_and_shapes_equal": true,
+  "shared_initialization_sha256": "8015b02142d091443c19c0eab2dee5a7ed2e284f6343227bebc5338a6a9a4b5f",
+  "validation_seconds_reference": 1055.463640750997,
+  "budget_note": "Short fresh-initialization benchmarks, not a whole-run throughput guarantee. B4 warmup overlapped brief regression tests; measured updates followed them. Budget includes margin.",
+  "proposed_plan": {
+    "seed": 103,
+    "batch_size": 1,
+    "updates": 60000,
+    "lr": 0.001,
+    "milestones": [
+      40000,
+      50000
+    ],
+    "warmup_updates": 500,
+    "evaluation_updates": [
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000
+    ],
+    "checkpoint_period": 500,
+    "deadline": "2026-11-19T20:00:00-05:00",
+    "miopen_find_mode": "2"
+  },
+  "pair_hours_at_measured_mean": 22.683165212524763,
+  "pair_hours_at_conservative_0_8_seconds_per_update": 30.184878802503324
+}

@@ -1,0 +1,618 @@
+{
+  "metrics": {
+    "miou": {
+      "windows": 0.21737344789083002,
+      "linux": 0.21728622699062927,
+      "delta": -8.722090020074624e-05,
+      "delta_percentage_points": -0.008722090020074624
+    },
+    "foreground_miou": {
+      "windows": 0.20555562045810608,
+      "linux": 0.20546784024313144,
+      "delta": -8.778021497463095e-05,
+      "delta_percentage_points": -0.008778021497463095
+    },
+    "common_miou": {
+      "windows": 0.33997283470317236,
+      "linux": 0.3398139570868748,
+      "delta": -0.00015887761629757025,
+      "delta_percentage_points": -0.015887761629757025
+    },
+    "disability_miou": {
+      "windows": 0.09557789971214262,
+      "linux": 0.0955482900982505,
+      "delta": -2.960961389211758e-05,
+      "delta_percentage_points": -0.002960961389211758
+    }
+  },
+  "subgroups": {
+    "prosthesis": {
+      "windows": 0.050520847693560314,
+      "linux": 0.050538584639176105,
+      "delta": 1.7736945615791366e-05
+    },
+    "residual": {
+      "windows": 0.1512577155123111,
+      "linux": 0.15126916945294291,
+      "delta": 1.1453940631817039e-05
+    },
+    "aids": {
+      "windows": 0.39101473472516496,
+      "linux": 0.39027638545883625,
+      "delta": -0.0007383492663287083
+    }
+  },
+  "validation_images": 1055,
+  "linux_seconds": 1055.463640750997,
+  "windows_seconds": 1225.9798994999999,
+  "gt_histograms_equal": true,
+  "confusion_matrices_equal": false,
+  "confusion_changed_cells": 1212,
+  "confusion_absolute_cell_difference_sum": 468576,
+  "confusion_difference_note": "Cell differences do not identify which individual pixels changed predictions.",
+  "diagnostic_tolerance": 0.0001,
+  "all_metrics_within_diagnostic_tolerance": false,
+  "common_meets_original_study_floor": false,
+  "windows_observed_union_classes": [
+    "_background_",
+    "hat",
+    "hair",
+    "face",
+    "sunglasses",
+    "scarf",
+    "upper-clothes",
+    "coat",
+    "left-upper-arm",
+    "right-upper-arm",
+    "left-forearm",
+    "right-forearm",
+    "left-hand",
+    "right-hand",
+    "glove",
+    "pants",
+    "jumpsuits",
+    "dress",
+    "skirt",
+    "left-thigh",
+    "right-thigh",
+    "left-calf",
+    "right-calf",
+    "left-foot",
+    "right-foot",
+    "socks",
+    "left-shoe",
+    "right-shoe",
+    "crutch",
+    "wheelchair",
+    "left-upper-arm-articulated-pro",
+    "right-upper-arm-articulated-pro",
+    "left-upper-arm-functional-pro",
+    "right-upper-arm-functional-pro",
+    "right-upper-arm-cosmetic-pro",
+    "left-forearm-articulated-pro",
+    "right-forearm-articulated-pro",
+    "left-forearm-functional-pro",
+    "right-forearm-functional-pro",
+    "left-forearm-cosmetic-pro",
+    "right-forearm-cosmetic-pro",
+    "left-thigh-articulated-pro",
+    "right-thigh-articulated-pro",
+    "left-thigh-functional-pro",
+    "right-thigh-functional-pro",
+    "left-thigh-cosmetic-pro",
+    "right-thigh-cosmetic-pro",
+    "left-calf-articulated-pro",
+    "right-calf-articulated-pro",
+    "left-calf-functional-pro",
+    "right-calf-functional-pro",
+    "left-calf-cosmetic-pro",
+    "right-calf-cosmetic-pro",
+    "left-upper-arm-residual",
+    "right-upper-arm-residual",
+    "left-forearm-residual",
+    "right-forearm-residual",
+    "left-thigh-residual",
+    "right-thigh-residual",
+    "left-calf-residual",
+    "right-calf-residual"
+  ],
+  "linux_observed_union_classes": [
+    "_background_",
+    "hat",
+    "hair",
+    "face",
+    "sunglasses",
+    "scarf",
+    "upper-clothes",
+    "coat",
+    "left-upper-arm",
+    "right-upper-arm",
+    "left-forearm",
+    "right-forearm",
+    "left-hand",
+    "right-hand",
+    "glove",
+    "pants",
+    "jumpsuits",
+    "dress",
+    "skirt",
+    "left-thigh",
+    "right-thigh",
+    "left-calf",
+    "right-calf",
+    "left-foot",
+    "right-foot",
+    "socks",
+    "left-shoe",
+    "right-shoe",
+    "crutch",
+    "wheelchair",
+    "left-upper-arm-articulated-pro",
+    "right-upper-arm-articulated-pro",
+    "left-upper-arm-functional-pro",
+    "right-upper-arm-functional-pro",
+    "right-upper-arm-cosmetic-pro",
+    "left-forearm-articulated-pro",
+    "right-forearm-articulated-pro",
+    "left-forearm-functional-pro",
+    "right-forearm-functional-pro",
+    "left-forearm-cosmetic-pro",
+    "right-forearm-cosmetic-pro",
+    "left-thigh-articulated-pro",
+    "right-thigh-articulated-pro",
+    "left-thigh-functional-pro",
+    "right-thigh-functional-pro",
+    "left-thigh-cosmetic-pro",
+    "right-thigh-cosmetic-pro",
+    "left-calf-articulated-pro",
+    "right-calf-articulated-pro",
+    "left-calf-functional-pro",
+    "right-calf-functional-pro",
+    "left-calf-cosmetic-pro",
+    "right-calf-cosmetic-pro",
+    "left-upper-arm-residual",
+    "right-upper-arm-residual",
+    "left-forearm-residual",
+    "right-forearm-residual",
+    "left-thigh-residual",
+    "right-thigh-residual",
+    "left-calf-residual",
+    "right-calf-residual"
+  ],
+  "per_class": [
+    {
+      "id": 0,
+      "name": "_background_",
+      "windows_iou": 0.926443093854268,
+      "linux_iou": 0.9263894318404979,
+      "delta": -5.366201377010604e-05
+    },
+    {
+      "id": 1,
+      "name": "hat",
+      "windows_iou": 0.4099480572472358,
+      "linux_iou": 0.41000497849112966,
+      "delta": 5.6921243893837126e-05
+    },
+    {
+      "id": 2,
+      "name": "hair",
+      "windows_iou": 0.57740039763553,
+      "linux_iou": 0.5771533771823288,
+      "delta": -0.00024702045320113
+    },
+    {
+      "id": 3,
+      "name": "face",
+      "windows_iou": 0.6619742831350293,
+      "linux_iou": 0.6616354203235434,
+      "delta": -0.00033886281148587383
+    },
+    {
+      "id": 4,
+      "name": "sunglasses",
+      "windows_iou": 0.30478493268115575,
+      "linux_iou": 0.3047462187992948,
+      "delta": -3.871388186094116e-05
+    },
+    {
+      "id": 5,
+      "name": "scarf",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 6,
+      "name": "upper-clothes",
+      "windows_iou": 0.5645594601413672,
+      "linux_iou": 0.564410930591524,
+      "delta": -0.00014852954984312383
+    },
+    {
+      "id": 7,
+      "name": "coat",
+      "windows_iou": 0.0001332570888480914,
+      "linux_iou": 0.00013306380761765325,
+      "delta": -1.9328123043813733e-07
+    },
+    {
+      "id": 8,
+      "name": "left-upper-arm",
+      "windows_iou": 0.5110914781235107,
+      "linux_iou": 0.5107532053477367,
+      "delta": -0.0003382727757740289
+    },
+    {
+      "id": 9,
+      "name": "right-upper-arm",
+      "windows_iou": 0.5055297008019096,
+      "linux_iou": 0.5046260671153906,
+      "delta": -0.0009036336865190231
+    },
+    {
+      "id": 10,
+      "name": "left-forearm",
+      "windows_iou": 0.4233041187521793,
+      "linux_iou": 0.42300121487002884,
+      "delta": -0.0003029038821504848
+    },
+    {
+      "id": 11,
+      "name": "right-forearm",
+      "windows_iou": 0.45388390066682177,
+      "linux_iou": 0.4534403478015191,
+      "delta": -0.00044355286530267657
+    },
+    {
+      "id": 12,
+      "name": "left-hand",
+      "windows_iou": 0.4040125489558223,
+      "linux_iou": 0.4035695236335958,
+      "delta": -0.00044302532222650903
+    },
+    {
+      "id": 13,
+      "name": "right-hand",
+      "windows_iou": 0.40894366674896293,
+      "linux_iou": 0.40786182688286626,
+      "delta": -0.0010818398660966677
+    },
+    {
+      "id": 14,
+      "name": "glove",
+      "windows_iou": 0.232685762502322,
+      "linux_iou": 0.23285820888473274,
+      "delta": 0.00017244638241073473
+    },
+    {
+      "id": 15,
+      "name": "pants",
+      "windows_iou": 0.5133657668041026,
+      "linux_iou": 0.5130715423419935,
+      "delta": -0.00029422446210913833
+    },
+    {
+      "id": 16,
+      "name": "jumpsuits",
+      "windows_iou": 0.11474744617657077,
+      "linux_iou": 0.11465910526257525,
+      "delta": -8.834091399552435e-05
+    },
+    {
+      "id": 17,
+      "name": "dress",
+      "windows_iou": 0.158470291179816,
+      "linux_iou": 0.15845987787420482,
+      "delta": -1.0413305611189916e-05
+    },
+    {
+      "id": 18,
+      "name": "skirt",
+      "windows_iou": 0.4391491458569796,
+      "linux_iou": 0.43895663915615596,
+      "delta": -0.00019250670082365806
+    },
+    {
+      "id": 19,
+      "name": "left-thigh",
+      "windows_iou": 0.37529590067873125,
+      "linux_iou": 0.3755162124258147,
+      "delta": 0.00022031174708342371
+    },
+    {
+      "id": 20,
+      "name": "right-thigh",
+      "windows_iou": 0.355853418363422,
+      "linux_iou": 0.3563839828388807,
+      "delta": 0.0005305644754586836
+    },
+    {
+      "id": 21,
+      "name": "left-calf",
+      "windows_iou": 0.3073735796013782,
+      "linux_iou": 0.30737858008347624,
+      "delta": 5.000482098060921e-06
+    },
+    {
+      "id": 22,
+      "name": "right-calf",
+      "windows_iou": 0.28112459306668,
+      "linux_iou": 0.2810506608158194,
+      "delta": -7.393225086055333e-05
+    },
+    {
+      "id": 23,
+      "name": "left-foot",
+      "windows_iou": 0.1162004058853374,
+      "linux_iou": 0.1161587979566887,
+      "delta": -4.1607928648698667e-05
+    },
+    {
+      "id": 24,
+      "name": "right-foot",
+      "windows_iou": 0.20687176642615582,
+      "linux_iou": 0.20692075150982464,
+      "delta": 4.898508366882326e-05
+    },
+    {
+      "id": 25,
+      "name": "socks",
+      "windows_iou": 0.2538642823893357,
+      "linux_iou": 0.25376769502609825,
+      "delta": -9.658736323747696e-05
+    },
+    {
+      "id": 26,
+      "name": "left-shoe",
+      "windows_iou": 0.32755825920420856,
+      "linux_iou": 0.32742942199682606,
+      "delta": -0.00012883720738249282
+    },
+    {
+      "id": 27,
+      "name": "right-shoe",
+      "windows_iou": 0.2711401168722434,
+      "linux_iou": 0.27102919032595457,
+      "delta": -0.00011092654628880316
+    },
+    {
+      "id": 28,
+      "name": "crutch",
+      "windows_iou": 0.28438897953678527,
+      "linux_iou": 0.28293325878901554,
+      "delta": -0.0014557207477697287
+    },
+    {
+      "id": 29,
+      "name": "wheelchair",
+      "windows_iou": 0.49764048991354465,
+      "linux_iou": 0.49761951212865696,
+      "delta": -2.0977784887687978e-05
+    },
+    {
+      "id": 30,
+      "name": "left-upper-arm-articulated-pro",
+      "windows_iou": 0.021849433049295423,
+      "linux_iou": 0.02186207662506506,
+      "delta": 1.2643575769636511e-05
+    },
+    {
+      "id": 31,
+      "name": "right-upper-arm-articulated-pro",
+      "windows_iou": 0.0002047994655330453,
+      "linux_iou": 0.00019684961087405205,
+      "delta": -7.94985465899325e-06
+    },
+    {
+      "id": 32,
+      "name": "left-upper-arm-functional-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 33,
+      "name": "right-upper-arm-functional-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 34,
+      "name": "left-upper-arm-cosmetic-pro",
+      "windows_iou": null,
+      "linux_iou": null,
+      "delta": null
+    },
+    {
+      "id": 35,
+      "name": "right-upper-arm-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 36,
+      "name": "left-forearm-articulated-pro",
+      "windows_iou": 0.2798530812743554,
+      "linux_iou": 0.2798606003409985,
+      "delta": 7.519066643146832e-06
+    },
+    {
+      "id": 37,
+      "name": "right-forearm-articulated-pro",
+      "windows_iou": 0.0028452438183224297,
+      "linux_iou": 0.0028506479933110367,
+      "delta": 5.404174988607024e-06
+    },
+    {
+      "id": 38,
+      "name": "left-forearm-functional-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 39,
+      "name": "right-forearm-functional-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 40,
+      "name": "left-forearm-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 41,
+      "name": "right-forearm-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 42,
+      "name": "left-thigh-articulated-pro",
+      "windows_iou": 0.18457310088887335,
+      "linux_iou": 0.1849976181831929,
+      "delta": 0.0004245172943195541
+    },
+    {
+      "id": 43,
+      "name": "right-thigh-articulated-pro",
+      "windows_iou": 0.060029509979032385,
+      "linux_iou": 0.059635750715053594,
+      "delta": -0.0003937592639787907
+    },
+    {
+      "id": 44,
+      "name": "left-thigh-functional-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 45,
+      "name": "right-thigh-functional-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 46,
+      "name": "left-thigh-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 47,
+      "name": "right-thigh-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 48,
+      "name": "left-calf-articulated-pro",
+      "windows_iou": 0.10785924618649667,
+      "linux_iou": 0.10791637187313183,
+      "delta": 5.71256866351566e-05
+    },
+    {
+      "id": 49,
+      "name": "right-calf-articulated-pro",
+      "windows_iou": 0.03360809426754033,
+      "linux_iou": 0.033579343836944775,
+      "delta": -2.8750430595553267e-05
+    },
+    {
+      "id": 50,
+      "name": "left-calf-functional-pro",
+      "windows_iou": 0.23603210087669596,
+      "linux_iou": 0.23618464665461544,
+      "delta": 0.00015254577791948276
+    },
+    {
+      "id": 51,
+      "name": "right-calf-functional-pro",
+      "windows_iou": 0.23512488714574237,
+      "linux_iou": 0.23530354086786334,
+      "delta": 0.00017865372212097497
+    },
+    {
+      "id": 52,
+      "name": "left-calf-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 53,
+      "name": "right-calf-cosmetic-pro",
+      "windows_iou": 0.0,
+      "linux_iou": 0.0,
+      "delta": 0.0
+    },
+    {
+      "id": 54,
+      "name": "left-upper-arm-residual",
+      "windows_iou": 0.22781943459050596,
+      "linux_iou": 0.22781425326241259,
+      "delta": -5.18132809337879e-06
+    },
+    {
+      "id": 55,
+      "name": "right-upper-arm-residual",
+      "windows_iou": 0.18625787767414065,
+      "linux_iou": 0.1863235456711954,
+      "delta": 6.566799705476356e-05
+    },
+    {
+      "id": 56,
+      "name": "left-forearm-residual",
+      "windows_iou": 0.3650699099910848,
+      "linux_iou": 0.36520026956733176,
+      "delta": 0.00013035957624696337
+    },
+    {
+      "id": 57,
+      "name": "right-forearm-residual",
+      "windows_iou": 0.0894489962949599,
+      "linux_iou": 0.08945525213060992,
+      "delta": 6.255835650018082e-06
+    },
+    {
+      "id": 58,
+      "name": "left-thigh-residual",
+      "windows_iou": 0.1267314373757489,
+      "linux_iou": 0.12673283405945712,
+      "delta": 1.3966837082157735e-06
+    },
+    {
+      "id": 59,
+      "name": "right-thigh-residual",
+      "windows_iou": 0.173833479754687,
+      "linux_iou": 0.17372829789464425,
+      "delta": -0.00010518186004274122
+    },
+    {
+      "id": 60,
+      "name": "left-calf-residual",
+      "windows_iou": 0.001549359782939644,
+      "linux_iou": 0.0015448300686924437,
+      "delta": -4.529714247200308e-06
+    },
+    {
+      "id": 61,
+      "name": "right-calf-residual",
+      "windows_iou": 0.039351228634422135,
+      "linux_iou": 0.03935407296919977,
+      "delta": 2.8443347776380135e-06
+    }
+  ]
+}

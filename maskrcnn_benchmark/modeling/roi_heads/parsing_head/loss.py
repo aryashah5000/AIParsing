@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 
 import torch
+import math
 from torch.nn import functional as F
 
 from utils.data.structures.boxlist_ops import boxlist_iou
@@ -10,6 +11,7 @@ from maskrcnn_benchmark.utils.misc import cat, keep_only_positive_boxes, across_
 from maskrcnn_benchmark.config import cfg
 import pdb
 import maskrcnn_benchmark.layers.lovasz_losses as L
+from maskrcnn_benchmark.layers.parsing_objective import load_frequency_weights
 
 
 def generate_edge_tensor(label, edge_width=3):
@@ -104,6 +106,15 @@ class ParsingHeadLossComputation(object):
         self.across_sample = cfg.AIParsing.ACROSS_SAMPLE
         self.roi_size_per_img = cfg.AIParsing.ROI_SIZE_PER_IMG
         self.parsingiou_on = parsingiou_on
+        self.ce_multiplier = cfg.AIParsing.CE_MULTIPLIER
+        self.lovasz_multiplier = cfg.AIParsing.LOVASZ_MULTIPLIER
+        if any(not math.isfinite(v) or v <= 0 for v in
+               (self.ce_multiplier, self.lovasz_multiplier)):
+            raise ValueError('Parsing objective multipliers must be finite and positive')
+        self.ce_weights = (load_frequency_weights(cfg.AIParsing.CE_WEIGHTS_FILE,
+                                                 cfg.AIParsing.NUM_PARSING)
+                           if cfg.AIParsing.CE_WEIGHTS_FILE else None)
+        self.last_components = {}
 
     def match_targets_to_proposals(self, proposal, target):
         match_quality_matrix = boxlist_iou(target, proposal)
@@ -169,6 +180,7 @@ class ParsingHeadLossComputation(object):
         return positive_proposals
 
     def __call__(self, parsing_logits, edge_logits):
+        self.last_components = {}
         parsing_targets = [proposals_per_img.get_field("parsing_targets") for proposals_per_img in self.positive_proposals]
         parsing_targets = cat(parsing_targets, dim=0)
 
@@ -183,7 +195,9 @@ class ParsingHeadLossComputation(object):
             return losses
 
         parsing_loss = F.cross_entropy(
-            parsing_logits, parsing_targets, reduction="mean", ignore_index=255
+            parsing_logits, parsing_targets, reduction="mean", ignore_index=255,
+            weight=(self.ce_weights.to(device=parsing_logits.device, dtype=parsing_logits.dtype)
+                    if self.ce_weights is not None else None),
         )
 
         parsing_logits_iou = F.softmax(parsing_logits, dim=1)
@@ -236,9 +250,12 @@ class ParsingHeadLossComputation(object):
             parsingiou_targets = torch.from_numpy(parsingiou_targets).to(parsing_targets.device, dtype=torch.float)
 
 
-        parsing_loss *= cfg.AIParsing.LOSS_WEIGHT
+        self.last_components = dict(ce_raw=parsing_loss.detach().clone(),
+                                    lovasz_raw=parsing_iou_loss.detach().clone(),
+                                    boundary_raw=edge_loss.detach().clone())
+        parsing_loss *= cfg.AIParsing.LOSS_WEIGHT * self.ce_multiplier
         edge_loss *= cfg.AIParsing.LOSS_WEIGHT
-        parsing_iou_loss *= cfg.AIParsing.LOSS_WEIGHT
+        parsing_iou_loss *= cfg.AIParsing.LOSS_WEIGHT * self.lovasz_multiplier
 
         if not self.parsingiou_on:
             return parsing_loss, parsing_iou_loss, edge_loss

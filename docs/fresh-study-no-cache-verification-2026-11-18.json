@@ -1,0 +1,57 @@
+{
+  "status": "provisional runtime workaround; underlying corruption unresolved",
+  "fresh_diagnostic_completed": 880,
+  "fresh_diagnostic_clean_stop": false,
+  "continuation_start": 500,
+  "continuation_completed": 1051,
+  "continuation_clean_stop": true,
+  "continuation_mean_step_seconds": 0.8285219589909184,
+  "audited_fresh_combined_completed": 41,
+  "audited_fresh_baseline_completed": 41,
+  "audited_combined_after_resume": 46,
+  "matched_comparison_provenance": true,
+  "matched_data_order_and_shapes": true,
+  "all_logged_audited_losses_finite": true,
+  "gpu_tests_passed": 57,
+  "gpu_subtests_passed": 62,
+  "plan": {
+    "seed": 103,
+    "batch_size": 1,
+    "updates": 60000,
+    "lr": 0.001,
+    "milestones": [
+      40000,
+      50000
+    ],
+    "warmup_updates": 500,
+    "evaluation_updates": [
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000
+    ],
+    "checkpoint_period": 500,
+    "deadline": "2026-11-19T20:00:00-05:00",
+    "miopen_find_mode": "2",
+    "box_loss": "iou",
+    "trace_numerics": true,
+    "max_grad_norm": 10.0,
+    "convolution_backend": "miopen",
+    "gpu_stream": "dedicated"
+  },
+  "memory_caching_environment": {
+    "PYTORCH_NO_CUDA_MEMORY_CACHING": "1",
+    "PYTORCH_NO_HIP_MEMORY_CACHING": "1"
+  },
+  "operator_hashes": {
+    "models": "1a511a86a22cd108d1ba16555ff8760443b1fb75702f796a4fe3f3f5fc26b4e5",
+    "benchmark": "b11d54a716286373960639f66bec32f99ce1d2743b185391f603f732a2959d79"
+  },
+  "runner_sha256": "43680386d1b353b1727085eee92db099f954e410e38b06478a888eff19a0e5ec",
+  "study_results": false,
+  "full_validation_performed": false,
+  "deadline_risk": "Approximately 31 compute hours for original pair plus interruptions; 60k budget has not been changed",
+  "standalone_diagnostic_restores_checkpoint_flags_from_unset_environment": true
+}

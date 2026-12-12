@@ -1,0 +1,208 @@
+{
+  "source_run": "checkpoints/fresh_study_seed103/combined_retry2",
+  "failure": {
+    "error": "Non-finite loss at iteration 36722: loss_parsing, parsing_iouloss, loss_edge, loss_parsingiou, total",
+    "failed_iteration": 36722,
+    "last_completed_update": 36721,
+    "recovery_checkpoint_saved": true,
+    "numerical_diagnostics": {
+      "kind": "loss",
+      "iteration": 36722,
+      "gpu_invalid_names": [
+        "loss_parsing",
+        "parsing_iouloss",
+        "loss_edge",
+        "loss_parsingiou",
+        "total"
+      ],
+      "local_cpu_values": [
+        {
+          "name": "loss_cls",
+          "finite": true,
+          "shape": [],
+          "scalar": 1.0422877073287964
+        },
+        {
+          "name": "loss_reg",
+          "finite": true,
+          "shape": [],
+          "scalar": 0.9999751448631287
+        },
+        {
+          "name": "loss_centerness",
+          "finite": true,
+          "shape": [],
+          "scalar": 0.6218706965446472
+        },
+        {
+          "name": "loss_parsing",
+          "finite": false,
+          "shape": [],
+          "scalar": "nan"
+        },
+        {
+          "name": "parsing_iouloss",
+          "finite": false,
+          "shape": [],
+          "scalar": "nan"
+        },
+        {
+          "name": "loss_edge",
+          "finite": false,
+          "shape": [],
+          "scalar": "nan"
+        },
+        {
+          "name": "loss_parsingiou",
+          "finite": false,
+          "shape": [],
+          "scalar": "nan"
+        },
+        {
+          "name": "total",
+          "finite": false,
+          "shape": [],
+          "scalar": "nan"
+        }
+      ]
+    },
+    "image_indices": [
+      2044
+    ],
+    "image_filenames": [
+      "LDBodyParsing_002902.jpg"
+    ]
+  },
+  "validation_miou": [
+    {
+      "iteration": 10000,
+      "miou": {
+        "overall": 0.013713212408353001,
+        "common": 1.7985366581398526e-06,
+        "disability": 0.0,
+        "prosthesis": 0.0,
+        "residual": 0.0,
+        "aids": 0.0
+      }
+    },
+    {
+      "iteration": 20000,
+      "miou": {
+        "overall": 0.013714729866435474,
+        "common": 4.4541428634918504e-06,
+        "disability": 6.236636996150842e-07,
+        "prosthesis": 7.696301017137845e-08,
+        "residual": 0.0,
+        "aids": 9.405376426678037e-06
+      }
+    },
+    {
+      "iteration": 30000,
+      "miou": {
+        "overall": 0.013720296489747586,
+        "common": 1.5534453940650898e-05,
+        "disability": 1.6967820638584857e-06,
+        "prosthesis": 1.1425693356066542e-06,
+        "residual": 3.5844617000175337e-07,
+        "aids": 1.3423572014181478e-05
+      }
+    }
+  ],
+  "box_learning_probe": [
+    {
+      "loss_type": "giou",
+      "step": 0,
+      "loss": 0.9999850392341614,
+      "distance_median": 1.2203342914581299,
+      "distance_max": 1.712616205215454,
+      "gradient_max": 1.1130262464575935e-05
+    },
+    {
+      "loss_type": "giou",
+      "step": 10,
+      "loss": 0.9999850392341614,
+      "distance_median": 1.2203603982925415,
+      "distance_max": 1.7126586437225342,
+      "gradient_max": 1.113071630243212e-05
+    },
+    {
+      "loss_type": "giou",
+      "step": 100,
+      "loss": 0.9999850392341614,
+      "distance_median": 1.220908522605896,
+      "distance_max": 1.7135461568832397,
+      "gradient_max": 1.1140244168927893e-05
+    },
+    {
+      "loss_type": "giou",
+      "step": 500,
+      "loss": 0.999984860420227,
+      "distance_median": 1.2234410047531128,
+      "distance_max": 1.7176496982574463,
+      "gradient_max": 1.118435466196388e-05
+    },
+    {
+      "loss_type": "iou",
+      "step": 0,
+      "loss": 11.11076831817627,
+      "distance_median": 1.2203342914581299,
+      "distance_max": 1.712616205215454,
+      "gradient_max": 0.7351809740066528
+    },
+    {
+      "loss_type": "iou",
+      "step": 10,
+      "loss": 7.802544116973877,
+      "distance_median": 6.016212463378906,
+      "distance_max": 15.533586502075195,
+      "gradient_max": 1.0897237062454224
+    },
+    {
+      "loss_type": "iou",
+      "step": 100,
+      "loss": 0.06422653794288635,
+      "distance_median": 336.13873291015625,
+      "distance_max": 447.5837707519531,
+      "gradient_max": 0.7521862387657166
+    },
+    {
+      "loss_type": "iou",
+      "step": 500,
+      "loss": 0.2279185652732849,
+      "distance_median": 301.3482971191406,
+      "distance_max": 387.3385314941406,
+      "gradient_max": 0.7767613530158997
+    }
+  ],
+  "full_model_probe": {
+    "updates": 300,
+    "box_loss": "iou",
+    "variant": "combined",
+    "warmup_updates": 0,
+    "diagnostic_only": true,
+    "box_losses": [
+      {
+        "iteration": 1,
+        "loss": 11.880034446716309
+      },
+      {
+        "iteration": 100,
+        "loss": 2.473361015319824
+      },
+      {
+        "iteration": 300,
+        "loss": 0.8082840442657471
+      }
+    ],
+    "note": "Disposable full-model updates; no study weights saved; not validation evidence."
+  },
+  "nan_replays": {
+    "fresh_forwards": 10,
+    "full_steps_with_allocator_poisoning": 100,
+    "failed": 0
+  },
+  "nan_root_cause": "unresolved",
+  "proposed_plan": "configs/studies/ih10k_fresh_seed103.box_iou.proposed.json",
+  "approved_plan": "configs/studies/ih10k_fresh_seed103.box_iou.json",
+  "approval": "User approved the shared correction and fresh starts for control and combined"
+}

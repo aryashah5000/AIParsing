@@ -146,6 +146,8 @@ class Parsing(object):
         return len(self.parsing)
 
     def __getitem__(self, index):
+        if isinstance(index, torch.Tensor) and index.device != self.parsing.device:
+            index = index.to(self.parsing.device)
         parsing = self.parsing[index].clone()
         return Parsing(parsing, self.size)
 

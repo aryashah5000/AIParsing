@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-17",
+  "reported_failure": {
+    "iteration": 901,
+    "last_completed": 900,
+    "image_index": 4420,
+    "image_filename": "LDBodyParsing_006247.jpg",
+    "checkpoint_and_transformed_batch_available": true
+  },
+  "fixed_batch_replay": {
+    "forwards": 3,
+    "full_update_repetitions": 50,
+    "finite": true,
+    "note": "Alternating large-allocation NaN poisoning did not reproduce the original failure."
+  },
+  "allocator_ab": {
+    "default_allocator_continuation_updates": 400,
+    "default_allocator_finite": true,
+    "expandable_on_trials": 2,
+    "expandable_on_failure_iterations": [
+      901,
+      901
+    ],
+    "failure_kinds": [
+      "nonfinite gradients",
+      "nonfinite losses"
+    ],
+    "trace_note": "First flagged module differed between trials. Later CPU-saved tensors could be finite; do not attribute this to a defective convolution implementation from the flag alone.",
+    "startup_pinned_off_updates": 400,
+    "startup_pinned_off_finite": true,
+    "actual_runtime_expandable_segments": false
+  },
+  "cli_override_test": {
+    "inherited_aliases": "expandable_segments:True",
+    "effective": "expandable_segments:False",
+    "runtime_verified": true,
+    "finite_measured_updates": 5
+  },
+  "tests": {
+    "passed": 37,
+    "subtests": 58
+  },
+  "original_user_terminal_allocator_setting": {
+    "PYTORCH_ALLOC_CONF": null,
+    "PYTORCH_CUDA_ALLOC_CONF": null,
+    "PYTORCH_HIP_ALLOC_CONF": null,
+    "MIOPEN_FIND_ENFORCE": null,
+    "LD_LIBRARY_PATH": "",
+    "LD_PRELOAD": null
+  },
+  "original_failure_cause_confirmed": false,
+  "loss_or_optimizer_recipe_changed": false,
+  "real_run_artifacts_modified": false,
+  "upstream_related_report": "https://github.com/pytorch/pytorch/issues/195202",
+  "fresh_unset_aliases_runtime_expandable_segments": false,
+  "inherited_allocator_explains_original_failures": false
+}

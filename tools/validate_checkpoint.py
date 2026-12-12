@@ -1,6 +1,8 @@
 """Evaluate one explicit checkpoint without training or changing saved weights."""
 import argparse
+import inspect
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -22,13 +24,28 @@ def main():
     parser.add_argument('--compare-best')
     parser.add_argument('--inclusive-groups', action='store_true')
     args = parser.parse_args()
+    # Study checkpoints include Python/NumPy RNG state. These are trusted local
+    # artifacts; retain compatibility with the old Windows PyTorch API too.
+    load_options = {'weights_only': False} if 'weights_only' in inspect.signature(torch.load).parameters else {}
     destination = Path(args.report)
     destination.parent.mkdir(parents=True, exist_ok=True)
     histogram_path = str(destination.with_suffix('.confusion.npy'))
     cfg.merge_from_file(args.config_file)
     cfg.DATALOADER.NUM_WORKERS = 0
     cfg.TEST.IMS_PER_BATCH = 1
-    saved = torch.load(args.checkpoint, map_location='cpu')
+    saved = torch.load(args.checkpoint, map_location='cpu', **load_options)
+    caching_environment = saved.get('provenance', {}).get('memory_caching_environment', {})
+    from utils.study_allocator import restore_memory_caching_environment
+    restore_memory_caching_environment(os.environ, caching_environment,
+                                       gpu_initialized=torch.cuda.is_initialized())
+    convolution_backend = saved.get('provenance', {}).get('convolution_backend')
+    if convolution_backend is not None:
+        from maskrcnn_benchmark.engine.study_runtime import configure_convolution_backend
+        configure_convolution_backend(convolution_backend)
+    gpu_stream = saved.get('provenance', {}).get('gpu_stream')
+    if gpu_stream is not None:
+        from maskrcnn_benchmark.engine.study_runtime import configure_gpu_stream
+        execution_stream = configure_gpu_stream(gpu_stream)
     iteration = saved.get('iteration')
     model = build_detection_model(cfg)
     model.load_state_dict(saved['model'], strict=True)
@@ -66,6 +83,9 @@ def main():
     report = dict(checkpoint=str(Path(args.checkpoint).resolve()), iteration=iteration,
                   images=progress['completed'], miou=score, seconds=time.perf_counter() - start,
                   metric='macro mIoU including background; zero-union classes omitted')
+    report['convolution_backend'] = convolution_backend
+    report['gpu_stream'] = gpu_stream
+    report['memory_caching_environment'] = caching_environment
     report['confusion_matrix'] = histogram_path
     if args.inclusive_groups:
         names = loader.dataset.coco.loadCats(loader.dataset.coco.getCatIds())[0]['parsing']
@@ -86,7 +106,7 @@ def main():
         report['per_class_iou'] = {name: float(value) if np.isfinite(value) else None
                                    for name, value in zip(names, ious)}
     if args.compare_best:
-        best = torch.load(args.compare_best, map_location='cpu')
+        best = torch.load(args.compare_best, map_location='cpu', **load_options)
         state = best.get('early_stopping', {})
         report['previous_best_iteration'] = best.get('iteration')
         report['previous_best_miou'] = state.get('best_score')

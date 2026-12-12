@@ -1,0 +1,47 @@
+{
+  "frozen_at": "2026-11-19T18:50:00.936553+00:00",
+  "split": "validation",
+  "selection": "Ground truth only; lowest unused qualifying image ID per category. Upper/lower prostheses separate. Mixed means at least two disability families, not observed model failure.",
+  "examples": [
+    {
+      "id": 23,
+      "title": "Lower-limb prosthesis",
+      "file_name": "LDBodyParsing_000023.jpg"
+    },
+    {
+      "id": 341,
+      "title": "Upper-limb prosthesis",
+      "file_name": "LDBodyParsing_000341.jpg"
+    },
+    {
+      "id": 8,
+      "title": "Residual limb",
+      "file_name": "LDBodyParsing_000008.jpg"
+    },
+    {
+      "id": 46,
+      "title": "Residual limb",
+      "file_name": "LDBodyParsing_000046.jpg"
+    },
+    {
+      "id": 185,
+      "title": "Crutch",
+      "file_name": "LDBodyParsing_000185.jpg"
+    },
+    {
+      "id": 412,
+      "title": "Wheelchair",
+      "file_name": "LDBodyParsing_000412.jpg"
+    },
+    {
+      "id": 49,
+      "title": "Common limbs",
+      "file_name": "LDBodyParsing_000049.jpg"
+    },
+    {
+      "id": 544,
+      "title": "Mixed disability categories",
+      "file_name": "LDBodyParsing_000544.jpg"
+    }
+  ]
+}

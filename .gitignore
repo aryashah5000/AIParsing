@@ -1,6 +1,29 @@
 # Workspace-local environments, compiler toolchains and package downloads.
 .runtime/
 .cache/
+__pycache__/
+*.so
 checkpoints/
 CIHP-20261107T085105Z-1-001/CIHP/
 InclusiveHuman-10K-aiparsing/
+
+# Local dataset roots and extracted downloads
+/datasets/
+/InclusiveHuman-10K/
+/CIHP-20261030T004640Z-1-001/
+/CIHP-20261107T085105Z-1-001/
+
+# Generated model and build artifacts
+*.pth
+*.pyd
+*.py[cod]
+/build/
+/models/ops/build/
+.pytest_cache/
+.venv/
+
+# Local credentials
+/.aws/
+.env
+.env.*
+!.env.example

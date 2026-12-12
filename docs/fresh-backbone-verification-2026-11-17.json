@@ -1,0 +1,15 @@
+{
+  "backbone_file": "/home/arya/.torch/models/R-50.pkl",
+  "sha256": "4aba7f04c95569230fa96eeeac80f4995872e3dfd127d213c89532bac343e91d",
+  "architecture": "R-50-FPN-RETINANET",
+  "backbone_state_entries": 265,
+  "loaded_backbone_entries": 159,
+  "identity_running_stat_buffers": 106,
+  "note": "Caffe2 affine normalization uses pretrained scale/bias with identity running statistics, not missing trainable weights.",
+  "fresh_nonbackbone_entries": 133,
+  "all_backbone_non_running_entries_loaded_exactly": true,
+  "all_nonbackbone_entries_preserved": true,
+  "verification_seed": 103,
+  "training_started": false,
+  "initialization_checkpoint_saved": false
+}

@@ -1,0 +1,65 @@
+{
+  "source_run": "checkpoints/fresh_study_seed103/box_iou_combined",
+  "failed_iteration": 461,
+  "recovery_update": 460,
+  "first_nonfinite_module": "ParsingHead.Head.feat.0.out",
+  "projection_input_finite": false,
+  "upstream_theta_phi_g_finite": true,
+  "attention_input_absmax": 2.1768509438709203e+20,
+  "cpu_float32_attention_finite": false,
+  "gpu_float32_attention_finite": false,
+  "cpu_float64_attention_finite": true,
+  "gpu_float64_attention_finite": true,
+  "float64_scaled_score_absmax": 2.5230696517756634e+38,
+  "fix": "Scale theta by dim_inner**-0.5 before matmul instead of after it",
+  "exact_failed_batch_replays_after_fix": {
+    "forwards": 3,
+    "all_finite": true
+  },
+  "gradient_clipping_diagnostic": {
+    "diagnostic_only": true,
+    "max_grad_norm": 10.0,
+    "completed": 600,
+    "last": {
+      "iteration": 600,
+      "gradient_norm": 35.081077575683594,
+      "attention_input_absmax": 14.481205940246582,
+      "loss_cls": 0.22323383390903473,
+      "loss_reg": 0.6148101687431335
+    },
+    "maximum_preclip_gradient_norm": 353.12823486328125,
+    "maximum_attention_input_absmax": 19.649425506591797
+  },
+  "unclipped_diagnostic": {
+    "diagnostic_only": true,
+    "fresh_updates_completed": 400,
+    "last": {
+      "iteration": 400,
+      "gradient_norm": 31.858257293701172,
+      "attention_input_absmax": 21.025144577026367,
+      "loss_cls": 0.24201564490795135,
+      "loss_reg": 1.003027081489563
+    },
+    "maximum_gradient_norm": 167.38955688476562,
+    "restarted_continuation_updates": 200,
+    "completed_after_restart": 600,
+    "last_continuation_losses": {
+      "loss_cls": 0.2643398642539978,
+      "loss_reg": 0.5763808488845825,
+      "loss_centerness": 0.6229732036590576,
+      "loss_parsing": 2.741313934326172,
+      "parsing_iouloss": 1.2634117603302002,
+      "loss_edge": 1.1077765226364136,
+      "loss_parsingiou": 0.000594059587456286
+    },
+    "all_finite": true
+  },
+  "tests": {
+    "passed": 44,
+    "subtests_passed": 58
+  },
+  "gradient_cap_user_decision": "User requested the launch command following the shared-cap recommendation",
+  "long_study_launched": false,
+  "clipping_proven_necessary_for_600_update_check": false,
+  "stabilized_launch_plan": "configs/studies/ih10k_fresh_seed103.box_iou_stable.json"
+}

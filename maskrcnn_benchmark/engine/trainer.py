@@ -17,6 +17,10 @@ from maskrcnn_benchmark.engine.validation import validation_miou
 from maskrcnn_benchmark.utils.comm import all_gather, is_main_process
 
 
+class NonFiniteError(RuntimeError):
+    """A failed pre-optimizer numerical guard."""
+
+
 def _check_finite(named_tensors, kind, iteration, device):
     names, tensors = zip(*named_tensors) if named_tensors else ((), ())
     flags = torch.stack([torch.isfinite(tensor).all() for tensor in tensors]) if tensors else torch.ones(1, dtype=torch.bool, device=device)
@@ -27,7 +31,23 @@ def _check_finite(named_tensors, kind, iteration, device):
     if not valid.item():
         invalid = [name for name, finite in zip(names, flags.tolist()) if not finite]
         detail = ', '.join(invalid) if invalid else 'on another distributed rank'
-        raise RuntimeError('Non-finite {} at iteration {}: {}'.format(kind, iteration, detail))
+        error = NonFiniteError('Non-finite {} at iteration {}: {}'.format(kind, iteration, detail))
+        # Capture actual values before rollback or process teardown can clear a
+        # transient backend fault. Never dismiss the GPU guard on disagreement.
+        error.diagnostics = dict(kind=kind, iteration=iteration,
+                                 gpu_invalid_names=invalid, local_cpu_values=[])
+        error.cpu_tensors = {}
+        for name, tensor in named_tensors:
+            cpu = tensor.detach().cpu()
+            finite = bool(torch.isfinite(cpu).all())
+            scalar = cpu.item() if cpu.numel() == 1 else None
+            if scalar is not None and (not finite or isinstance(scalar, complex)):
+                scalar = str(scalar)
+            error.diagnostics['local_cpu_values'].append(
+                dict(name=name, finite=finite, shape=list(cpu.shape), scalar=scalar))
+            if not finite and len(error.cpu_tensors) < 8:
+                error.cpu_tensors[name] = cpu
+        raise error
 
 
 def reduce_loss_dict(loss_dict):

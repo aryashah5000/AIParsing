@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-17",
+  "found": [
+    "checkpoints/original-environment-packages.json",
+    "Windows cp37 bytecode caches in source tree",
+    "Frozen checkpoint continuation alias with identical model tensors"
+  ],
+  "not_found": [
+    "Transferred .runtime/source-cu111 active Windows source tree",
+    "Windows final-run per-image predictions or intermediate tensors",
+    "Exact isolated CUDA111 environment inventory referenced by docs"
+  ],
+  "recorded_original_packages": {
+    "numpy": "1.21.6",
+    "Pillow": "8.2.0",
+    "opencv-python": "4.5.2.54"
+  },
+  "current_packages": {
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "opencv-python": "5.0.0"
+  },
+  "windows_pillow_wheel_jpeg": "libjpeg-turbo 2.0.6, JPEG8 ABI (verified wheel strings)",
+  "initial_linux_pillow8_wheel_jpeg": "libjpeg 9; not a faithful Windows decoder reference",
+  "matched_legacy_pillow_jpeg": "Pillow 8.2.0 built against libjpeg-turbo 2.0.6 JPEG8 ABI",
+  "matched_preprocessing": {
+    "windows_wheel_jpeg": "libjpeg-turbo 2.0.6; JPEG8 ABI",
+    "images": {
+      "8": {
+        "decoded": true,
+        "resized": true
+      },
+      "23": {
+        "decoded": true,
+        "resized": true
+      },
+      "46": {
+        "decoded": true,
+        "resized": true
+      },
+      "49": {
+        "decoded": true,
+        "resized": true
+      }
+    }
+  },
+  "same_model_output_projection": {
+    "8": {
+      "projection_identical": true,
+      "different_pixels": 0,
+      "score_order_identical": true,
+      "selected_identical": true,
+      "selected": [
+        3
+      ]
+    },
+    "23": {
+      "projection_identical": true,
+      "different_pixels": 0,
+      "score_order_identical": true,
+      "selected_identical": true,
+      "selected": [
+        6
+      ]
+    },
+    "46": {
+      "projection_identical": true,
+      "different_pixels": 0,
+      "score_order_identical": true,
+      "selected_identical": true,
+      "selected": [
+        16,
+        22
+      ]
+    },
+    "49": {
+      "projection_identical": true,
+      "different_pixels": 0,
+      "score_order_identical": true,
+      "selected_identical": true,
+      "selected": [
+        2
+      ]
+    }
+  },
+  "sample_ids": [
+    8,
+    23,
+    46,
+    49
+  ],
+  "scope": "Sample checks only, not proof of full-dataset or historical Windows equality",
+  "baseline_changed": false,
+  "root_cause_established": false
+}

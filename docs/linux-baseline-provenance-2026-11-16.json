@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "e64c6409c4d3050c07b06fc5334fea845754f3fe388dd9f2d095048db0a3ceea",
+  "validation_images": 1055,
+  "label_order_matches_windows": true,
+  "all_62_gt_pixel_totals_match_windows": true,
+  "group_miou_absolute_diagnostic_tolerance": 0.0001,
+  "tolerance_note": "Chosen before Linux scores; a diagnostic threshold, not proof of per-image prediction parity. Common-class study floor remains unchanged.",
+  "files": {
+    "InclusiveHuman-10K/annotations/val.json": "e3c646968b6e220d6c62f3358937138600d2548ddff9c55a6c40b31939101816",
+    "InclusiveHuman-10K-aiparsing/annotations/val.json": "2f71a68bca3659decc73fa6d5f42775dafe736a0f3f76c875e9a993508fa7bf8",
+    "configs/InclusiveHuman10k/InclusiveHuman10k_AIParsing_R50_resume39000.yaml": "b58d24f6d8d16681f08209c073b2c55158a01e08cd96ec3f35cd3a425b7671fb",
+    "maskrcnn_benchmark/engine/validation.py": "ae9435d1182e7962c9266f0aafe4569226572cbe6046fb09e674535707e1857f",
+    "tools/convert_inclusivehuman10k.py": "36fa6d54c5c1a2607ab07b56a207d9385e904cb4625dee1851df2e896e4809a6"
+  }
+}

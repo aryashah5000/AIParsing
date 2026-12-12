@@ -516,6 +516,9 @@ _C.AIParsing.EVAL_AP = True
 
 # Multi-task loss weight to use for Parsing R-CNN head
 _C.AIParsing.LOSS_WEIGHT = 1.0
+_C.AIParsing.CE_WEIGHTS_FILE = ""
+_C.AIParsing.CE_MULTIPLIER = 1.0
+_C.AIParsing.LOVASZ_MULTIPLIER = 1.0
 
 # Use Parsing IoU for Parsing R-CNN head
 _C.AIParsing.PARSINGIOU_ON = False
